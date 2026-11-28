@@ -154,3 +154,6 @@
 .alp:first-child .tip { left: 0; right: auto; transform: translate(0, 6px); }
 .alp:last-child .tip { left: auto; right: 0; transform: translate(0, 6px); }
 .alp:first-child:hover .tip, .alp:first-child:focus-visible .tip, .alp:last-child:hover .tip, .alp:last-child:focus-visible .tip { transform: none; }
+
+/* Kedi kartı açıklaması: komşu kartların üstünde görünsün (özellikle tek sütunlu mobilde) */
+.cat-card:hover, .cat-card:focus, .cat-card:focus-visible, .cat-card:focus-within { z-index: 60; }
