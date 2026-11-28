@@ -383,6 +383,56 @@ export const DogFrench = ({ size = 90, className = '', style, collar = '#d8433f'
 
 export const Dog = DogFrench;
 
+export const DogJack = ({ size = 90, className = '', style, collar = '#2f86c9' }) => {
+  const uid = React.useId().replace(/:/g, '');
+  const tan = '#c9783a', tanL = shade(tan, 0.3), tanD = shade(tan, -0.4);
+  return (
+    <svg className={className} style={style} width={size} height={size} viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <radialGradient id={`h${uid}`} cx="50%" cy="28%" r="75%"><stop offset="0" stopColor="#fff" /><stop offset=".65" stopColor="#f6f1ea" /><stop offset="1" stopColor="#cfc8bd" /></radialGradient>
+        <radialGradient id={`t${uid}`} cx="40%" cy="25%" r="85%"><stop offset="0" stopColor={tanL} /><stop offset=".6" stopColor={tan} /><stop offset="1" stopColor={tanD} /></radialGradient>
+        <radialGradient id={`i${uid}`} cx="45%" cy="30%" r="80%"><stop offset="0" stopColor="#a8703e" /><stop offset=".5" stopColor="#5a3216" /><stop offset="1" stopColor="#1e0f06" /></radialGradient>
+        <radialGradient id={`n${uid}`} cx="40%" cy="25%" r="75%"><stop offset="0" stopColor="#6a6a72" /><stop offset=".35" stopColor="#202026" /><stop offset="1" stopColor="#050505" /></radialGradient>
+        <linearGradient id={`f${uid}`} x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stopColor="#fff" /><stop offset="1" stopColor="#000" /></linearGradient>
+        <mask id={`k${uid}`} maskUnits="userSpaceOnUse" x="0" y="80" width="120" height="40"><rect x="0" y="80" width="120" height="40" fill={`url(#f${uid})`} /></mask>
+        <clipPath id={`c${uid}`}><path d="M60 26C34 26 20 44 22 66c2 22 18 34 38 34s36-12 38-34C100 44 86 26 60 26Z" /></clipPath>
+      </defs>
+      <g mask={`url(#k${uid})`}>
+        <path d="M26 120c0-22 12-32 34-32s34 10 34 32Z" fill={`url(#h${uid})`} stroke="#8d857a" strokeOpacity=".5" strokeWidth="1.5" />
+        <path d="M80 96c8 2 14 10 15 24H82Z" fill={`url(#t${uid})`} opacity=".95" />
+        <path d="M38 96c12 8 32 8 44 0" fill="none" stroke={collar} strokeWidth="6" strokeLinecap="round" />
+      </g>
+      {/* düğme kulaklar */}
+      <path d="M32 30C20 32 8 48 12 66c14-2 30-14 36-30-4-6-10-8-16-6Z" fill={`url(#t${uid})`} stroke={tanD} strokeOpacity=".6" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M88 30c12 2 24 18 20 36-14-2-30-14-36-30 4-6 10-8 16-6Z" fill={`url(#t${uid})`} stroke={tanD} strokeOpacity=".6" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M30 38c-8 4-12 14-12 22 8-2 14-8 18-16Z" fill={tanD} opacity=".35" />
+      <path d="M90 38c8 4 12 14 12 22-8-2-14-8-18-16Z" fill={tanD} opacity=".35" />
+      {/* kafa */}
+      <path d="M60 26C34 26 20 44 22 66c2 22 18 34 38 34s36-12 38-34C100 44 86 26 60 26Z" fill={`url(#h${uid})`} stroke="#8d857a" strokeOpacity=".5" strokeWidth="1.8" />
+      <g clipPath={`url(#c${uid})`}>
+        <path d="M16 28L54 22C54 38 50 54 44 64C34 70 24 70 16 66Z" fill={`url(#t${uid})`} />
+        <path d="M104 28L66 22C66 38 70 54 76 64C86 70 96 70 104 66Z" fill={`url(#t${uid})`} />
+        <path d="M58 22h4c0 20 1 34 4 50h-12c3-16 4-30 4-50Z" fill="#fff" opacity=".0" />
+      </g>
+      {/* beyaz alev dolgusu */}
+      <path d="M57 26h6c0 16 2 32 6 52H51c4-20 6-36 6-52Z" fill="#fff" />
+      <ellipse cx="60" cy="86" rx="19" ry="14" fill="#fff" opacity=".9" />
+      {/* gözler */}
+      {toonEye(uid, 40, 1, '#5a3216', 0.8)}
+      {toonEye(uid, 80, -1, '#5a3216', 0.8)}
+      <ellipse cx="33" cy="42" rx="3.4" ry="2" fill={tanD} opacity=".6" /><ellipse cx="87" cy="42" rx="3.4" ry="2" fill={tanD} opacity=".6" />
+      {/* burun */}
+      <path d="M50 74c0-4 4-6 10-6s10 2 10 6c0 4-4 8-10 8s-10-4-10-8Z" fill={`url(#n${uid})`} />
+      <ellipse cx="56" cy="71.5" rx="4" ry="1.6" fill="#fff" opacity=".55" />
+      {/* ağız, dil */}
+      <path d="M60 82v5" stroke="#2a1a14" strokeWidth="2" strokeLinecap="round" />
+      <path d="M44 88c4 6 12 6 16-1 4 7 12 7 16 1" fill="none" stroke="#2a1a14" strokeWidth="2" strokeLinecap="round" />
+      <path d="M62 90c8 0 14 6 12 14-2 6-10 6-12-1 0-4-1-8 0-13Z" fill="#ff8fa3" stroke="#c4607a" strokeWidth="1" />
+      <path d="M68 94v8" stroke="#c4607a" strokeWidth="1.2" strokeLinecap="round" opacity=".7" />
+    </svg>
+  );
+};
+
 export const Paw = ({ size = 40, color = 'currentColor', className = '', style }) => (
   <svg className={className} style={style} width={size} height={size} viewBox="0 0 64 64" fill={color} aria-hidden="true">
     <ellipse cx="14" cy="28" rx="7" ry="9" transform="rotate(-20 14 28)" />
