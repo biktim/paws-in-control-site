@@ -40,7 +40,7 @@ const CANOPY = ['#5f7f55', '#6a8a5c', '#56754f', '#728f60'];
 
 const KIND_ICON = { garden: '☯', canteen: '🍵', crisis: '🚨', portal: '🌀', cats: '🐈', balcony: '🌿', foyer: '🚪', makam: '🏛', lib: '📚', party: '🎉' };
 
-// L: 'tr' | 'en' | dil paketi nesnesi ({people, rooms, skill, cats})
+// L: 'tr' | 'en' | language pack object ({people, rooms, skill, cats})
 const pf = (p, k, L) => {
   if (L && typeof L === 'object') {
     const o = L.people?.[p.id]?.[k];

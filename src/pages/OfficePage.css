@@ -13,7 +13,7 @@
 
 .stage { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; scroll-margin-top: 12px; }
 
-/* Kat planı */
+/* Floor plan */
 .plan-ground { position: relative; width: 100%; max-width: 840px; margin: 0 auto; aspect-ratio: 1; padding: 5%; border-radius: 50%; background: radial-gradient(circle, transparent 0 88%, color-mix(in srgb, #6f8f62 46%, var(--surface)) 88.5% 100%); }
 .plan-trees { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .tree { position: absolute; transform: translate(-50%, -62%); height: auto; filter: saturate(.85); }
@@ -44,7 +44,7 @@
 .plan-entry { position: absolute; left: 50%; bottom: -3.6cqw; z-index: 2; background: var(--surface); border-radius: 999px; padding: 1px 12px; transform: translateX(-50%); font-weight: 600; font-size: 14px; }
 .hint { margin: 34px 0 0; font-size: 14px; color: var(--mute); line-height: 1.5; }
 
-/* Kediler: bahçe-kütüphane-kantin bloğunun çevresinde dolaşır */
+/* Cats: walk around the garden-library-canteen block */
 .cat-ring { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
 .cat { position: absolute; font-size: clamp(14px, 3cqw, 26px); transform: translate(-50%, -50%); animation: catwalk 24s linear infinite; }
 @keyframes catwalk {
@@ -57,7 +57,7 @@
 @media (prefers-reduced-motion: reduce) { .room.garden .ricon { animation: none; } .cat { animation: none; left: 66.6%; top: 22.3%; } .room { transition: none; } }
 @container (max-width: 520px) { .rt { display: none; } .ricon { font-size: 5cqw; } }
 
-/* Oda kartı */
+/* Room card */
 .office aside { position: sticky; top: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 20px 22px 22px; max-height: calc(100vh - 32px); overflow: auto; }
 .office aside h2 { font-size: 28px; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 6px; color: var(--ink); }
 .rd { margin: 0 0 14px; color: var(--mute); font-size: 15px; line-height: 1.5; }
@@ -76,7 +76,7 @@
 .cats li { display: flex; align-items: center; gap: 10px; font-size: 15px; }
 .sw { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); flex: none; }
 
-/* Kurallar, alarmlar, katmanlar */
+/* Rules, alarms, layers */
 .rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--color-primary); margin-top: 48px; }
 .rules div { padding: 14px 18px 4px 0; }
 .rules div + div { padding-left: 18px; border-left: 1px solid var(--line); }
@@ -98,7 +98,7 @@
 .lay b { display: block; font-size: 15px; margin-bottom: 4px; }
 .lay span { color: var(--mute); font-size: 14px; line-height: 1.45; }
 
-/* Ekip rehberi */
+/* Team guide */
 .team { margin-top: 48px; }
 .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
 .tools input { font: inherit; font-size: 16px; color: var(--ink); background: var(--surface-2); border: 1px solid var(--mute); border-radius: 6px; padding: 10px 12px; min-height: 44px; width: min(320px, 100%); }
