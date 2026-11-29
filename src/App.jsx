@@ -19,7 +19,7 @@ import PickerPage from './pages/PickerPage.jsx';
 // "/" sends first-time visitors (no saved mode) to the picker once; everyone else sees the home page.
 const HomeGate = () => {
   const [offer] = React.useState(shouldOfferPicker);
-  return offer ? <Navigate to="/ofis-sec" replace /> : <HomePage />;
+  return offer ? <Navigate to="/choose-your-office" replace /> : <HomePage />;
 };
 
 const ModeRedirect = ({ to }) => {
@@ -34,12 +34,13 @@ const App = () => {
     <div className="app-shell">
       <ScrollToTop />
       <Header />
-      {pathname !== '/' && <BackLink />}
+      {pathname !== '/' && pathname !== '/choose-your-office' && <BackLink />}
       <main className="app-main">
         <Routes>
           <Route path="/" element={<HomeGate />} />
           <Route path="/ofis" element={<OfficePage />} />
-          <Route path="/ofis-sec" element={<PickerPage />} />
+          <Route path="/choose-your-office" element={<PickerPage />} />
+          <Route path="/ofis-sec" element={<Navigate to="/choose-your-office" replace />} />
           <Route path="/pixel" element={<ModeRedirect to="px" />} />
           <Route path="/3d" element={<ModeRedirect to="3d" />} />
           <Route path="/anayasa" element={<ConstitutionPage />} />

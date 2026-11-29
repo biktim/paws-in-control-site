@@ -51,7 +51,7 @@ const HomePage = () => {
           <div className="hp-btns">
             <Link className={`hp-btn px${mode === 'px' ? ' cur' : ''}`} to="/pixel">{t('picker.pxT')} <small>{t('picker.rec')}</small></Link>
             <Link className={`hp-btn d3${mode === '3d' ? ' cur' : ''}`} to="/3d">{t('picker.d3T')}</Link>
-            <Link className="hp-more" to="/ofis-sec">{t('picker.look')} →</Link>
+            <Link className="hp-more" to="/choose-your-office">{t('picker.look')} →</Link>
           </div>
         </div>
       </section>
