@@ -47,12 +47,12 @@ const BASE = { en, tr, fr, es, de, zh, ru, pt, it, pl, uk, el, ja, ko, hi, vi, i
 const DICTS = Object.fromEntries(Object.entries(BASE).map(([k, d]) => [k, { ...d, picker: PICKER[k] || PICKER.en }]));
 const KEY = 'pic-lang';
 
-// Önce kayıtlı seçim, sonra tarayıcı dilleri (tercih sırasıyla), tespit edilemezse İngilizce
+// Saved choice first, then browser languages (in preference order), English if nothing matches
 export function detectLang() {
   try {
     const saved = window.localStorage.getItem(KEY);
     if (saved && DICTS[saved]) return saved;
-  } catch { /* yoksay */ }
+  } catch { /* ignore */ }
   try {
     const list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]) || [];
     for (const l of list) {
@@ -60,7 +60,7 @@ export function detectLang() {
       const base = String(l).toLowerCase().split('-')[0];
       if (DICTS[base]) return base;
     }
-  } catch { /* yoksay */ }
+  } catch { /* ignore */ }
   return 'en';
 }
 
@@ -74,7 +74,7 @@ export const I18nProvider = ({ children }) => {
   const setLang = useCallback((code) => {
     if (!DICTS[code]) return;
     setLangState(code);
-    try { window.localStorage.setItem(KEY, code); } catch { /* yoksay */ }
+    try { window.localStorage.setItem(KEY, code); } catch { /* ignore */ }
   }, []);
 
   useEffect(() => {
@@ -84,7 +84,7 @@ export const I18nProvider = ({ children }) => {
 
   const value = useMemo(() => {
     const dict = DICTS[lang];
-    // t('a.b') -> metin / dizi / nesne; eksikse İngilizceye düşer
+    // t('a.b') -> string / array / object; falls back to English if missing
     const t = (key, vars) => {
       let v = dig(dict, key);
       if (v == null) v = dig(en, key);

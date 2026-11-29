@@ -3,7 +3,7 @@ import { useI18n } from '../i18n/index.jsx';
 import FitBox from './FitBox.jsx';
 import { PixelPerson, PixelCatSprite } from './PixelArt.jsx';
 
-// Mini kat planı: aynı odalar, iki farklı kabuk
+// Mini floor plan: same rooms, two different skins
 const ROOMS = [
   ['#c79a62', 'M'], ['#2d4a44', 'P'], ['#6b5844', 'Y'], ['#8d6a4a', 'İ'],
   ['#373c44', 'S'], ['#8fbf6a', '☯'], ['#e4dfd3', 'K'], ['#7c4dff', 'O'],
@@ -25,7 +25,7 @@ const Mini = ({ kind }) => (
   </div>
 );
 
-// PIXEL / 3D düğmelerinin üstüne gelince arayüzün küçük önizlemesi
+// Small interface preview shown when hovering the PIXEL / 3D buttons
 const ModePreview = ({ which }) => {
   const { t } = useI18n();
   const px = which === 'px';

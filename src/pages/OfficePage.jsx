@@ -20,14 +20,14 @@ const FLOORS = {
   'url(#soil)': '#6b4a32',
   'url(#stone)': 'repeating-linear-gradient(0deg,#8d8a84 0 18px,#77746d 18px 19px)',
 };
-// Planın dışındaki yeşil halkada ağaçlar (güney girişte boşluk bırakılır)
+// Trees on the green ring outside the plan (a gap is left at the south entrance)
 const TREES = (() => {
   const out = [];
   const n = 36;
   for (let i = 0; i < n; i++) {
     const a = (i / n) * 2 * Math.PI;
     const deg = (i / n) * 360;
-    if (deg > 80 && deg < 100) continue;           // giriş
+    if (deg > 80 && deg < 100) continue;           // entrance
     const r = 47.4 + ((i * 7) % 3) * 0.35;
     out.push({
       x: 50 + r * Math.cos(a), y: 50 + r * Math.sin(a),
@@ -153,7 +153,7 @@ const OfficePage = () => {
   const choose = (id, from) => {
     if (!RM[id]) return;
     setSel(id);
-    try { window.history.replaceState(null, '', '#' + id); } catch { /* yoksay */ }
+    try { window.history.replaceState(null, '', '#' + id); } catch { /* ignore */ }
     if (from === 'table' && planRef.current) planRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 

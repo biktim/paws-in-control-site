@@ -1,4 +1,4 @@
-// Arayüz seçici (Pixel / 3D) metinleri. Eksik anahtar İngilizceye düşer.
+// UI picker (Pixel / 3D) strings. Missing keys fall back to English.
 const mk = (kicker, title, sub, pxT, pxD, pxC, pxCta, d3T, d3D, d3C, d3Cta, rec, remember, look) => ({
   kicker, title, sub, pxT, pxD, pxC, pxCta, d3T, d3D, d3C, d3Cta, rec, remember, look,
 });
