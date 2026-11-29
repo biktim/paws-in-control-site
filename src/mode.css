@@ -74,7 +74,7 @@ html[data-mode='px'] .room.garden .ricon { animation-timing-function: steps(8); 
 
 /* ---------- PIXEL/3D hover önizlemesi ---------- */
 .mode-wrap { position: relative; }
-.mode-preview { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; width: 270px; height: 214px; padding: 12px; display: grid; grid-template-rows: 112px 22px 1fr; gap: 6px; background: var(--surface); border: 2px solid var(--border); box-shadow: 0 14px 30px var(--color-shadow); pointer-events: none; text-align: left; }
+.mode-preview { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; width: 270px; height: 226px; padding: 12px; display: grid; grid-template-rows: 112px 22px 1fr; gap: 6px; background: var(--surface); border: 2px solid var(--border); box-shadow: 0 14px 30px var(--color-shadow); pointer-events: none; text-align: left; }
 .mode-preview::before { content: ''; position: absolute; top: -8px; right: 24px; width: 12px; height: 12px; background: var(--surface); border-left: 2px solid var(--border); border-top: 2px solid var(--border); transform: rotate(45deg); }
 .mp-stage { position: relative; overflow: hidden; background: var(--color-background); }
 .mp-plan { position: absolute; inset: 10px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); gap: 4px; }

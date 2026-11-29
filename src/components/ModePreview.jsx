@@ -32,8 +32,8 @@ const ModePreview = ({ which }) => {
   return (
     <div className={`mode-preview ${which}`} role="tooltip" id="mode-preview">
       <Mini kind={px ? 'px' : 'd3'} />
-      <FitBox as="b" max={15} min={9} line className="mp-title left">{px ? t('picker.pxT') : t('picker.d3T')}</FitBox>
-      <FitBox as="p" max={12} min={8} className="mp-desc left top">{px ? t('picker.pxD') : t('picker.d3D')}</FitBox>
+      <FitBox as="b" max={15} min={7} line className="mp-title left">{px ? t('picker.pxT') : t('picker.d3T')}</FitBox>
+      <FitBox as="p" max={12} min={7} className="mp-desc left top">{px ? t('picker.pxD') : t('picker.d3D')}</FitBox>
     </div>
   );
 };
