@@ -8,6 +8,23 @@ export const readMode = () => {
   try { return window.localStorage.getItem(KEY) === '3d' ? '3d' : 'px'; } catch { return 'px'; }
 };
 
+// First-visit check: true when the visitor has never chosen a mode in this browser.
+// If storage is unavailable (private mode etc.) the choice could not be remembered, so never prompt.
+export const hasChosenMode = () => {
+  try { return window.localStorage.getItem(KEY) !== null; } catch { return true; }
+};
+
+// The picker is offered at most once per browser session, so a visitor who skips it
+// (e.g. via the Home link) is not sent back to it again.
+const SEEN_KEY = 'pic-picker-seen';
+export const shouldOfferPicker = () => {
+  try {
+    if (hasChosenMode() || window.sessionStorage.getItem(SEEN_KEY)) return false;
+    window.sessionStorage.setItem(SEEN_KEY, '1');
+    return true;
+  } catch { return false; }
+};
+
 export const ModeProvider = ({ children }) => {
   const [mode, setModeState] = useState(readMode);
   useEffect(() => { document.documentElement.dataset.mode = mode; }, [mode]);

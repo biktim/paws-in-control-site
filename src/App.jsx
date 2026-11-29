@@ -1,6 +1,6 @@
 import React from 'react';
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
-import { useMode } from './mode.jsx';
+import { useMode, shouldOfferPicker } from './mode.jsx';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
@@ -16,6 +16,12 @@ import BackLink from './components/BackLink.jsx';
 import PickerPage from './pages/PickerPage.jsx';
 
 // /pixel and /3d: set the mode, then redirect to the office page
+// "/" sends first-time visitors (no saved mode) to the picker once; everyone else sees the home page.
+const HomeGate = () => {
+  const [offer] = React.useState(shouldOfferPicker);
+  return offer ? <Navigate to="/ofis-sec" replace /> : <HomePage />;
+};
+
 const ModeRedirect = ({ to }) => {
   const { setMode } = useMode();
   React.useEffect(() => { setMode(to); }, [to, setMode]);
@@ -31,7 +37,7 @@ const App = () => {
       {pathname !== '/' && <BackLink />}
       <main className="app-main">
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<HomeGate />} />
           <Route path="/ofis" element={<OfficePage />} />
           <Route path="/ofis-sec" element={<PickerPage />} />
           <Route path="/pixel" element={<ModeRedirect to="px" />} />
