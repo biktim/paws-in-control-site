@@ -4,6 +4,7 @@ import PawIcon from './PawIcon.jsx';
 import { useI18n, LANGS, Flag } from '../i18n/index.jsx';
 import { useTheme } from '../theme.jsx';
 import { useMode } from '../mode.jsx';
+import ModePreview from './ModePreview.jsx';
 import './Header.css';
 
 const Header = () => {
@@ -11,6 +12,7 @@ const Header = () => {
   const { theme, toggle } = useTheme();
   const { mode, setMode } = useMode();
   const [open, setOpen] = useState(false);
+  const [peek, setPeek] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const ref = useRef(null);
   const cur = LANGS.find((l) => l.code === lang) || LANGS[0];
@@ -45,9 +47,14 @@ const Header = () => {
         <li><NavLink to="/docs">{t('nav.docs')}</NavLink></li>
       </ul>
       <div className="site-tools">
-        <div className="mode-switch" role="group" aria-label={t('picker.look')}>
-          <button type="button" aria-pressed={mode === 'px'} onClick={() => setMode('px')}>PIXEL</button>
-          <button type="button" aria-pressed={mode === '3d'} onClick={() => setMode('3d')}>3D</button>
+        <div className="mode-wrap" onMouseLeave={() => setPeek(null)} onBlur={() => setPeek(null)}>
+          <div className="mode-switch" role="group" aria-label={t('picker.look')}>
+            <button type="button" aria-pressed={mode === 'px'} aria-describedby={peek ? 'mode-preview' : undefined}
+              onMouseEnter={() => setPeek('px')} onFocus={() => setPeek('px')} onClick={() => setMode('px')}>PIXEL</button>
+            <button type="button" aria-pressed={mode === '3d'} aria-describedby={peek ? 'mode-preview' : undefined}
+              onMouseEnter={() => setPeek('3d')} onFocus={() => setPeek('3d')} onClick={() => setMode('3d')}>3D</button>
+          </div>
+          {peek && <ModePreview which={peek} />}
         </div>
         <div className="lang-menu" ref={ref}>
           <button
