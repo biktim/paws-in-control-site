@@ -47,7 +47,7 @@ const Header = () => {
         <li><NavLink to="/docs">{t('nav.docs')}</NavLink></li>
       </ul>
       <div className="site-tools">
-        <div className="mode-wrap" onMouseLeave={() => setPeek(null)} onBlur={() => setPeek(null)}>
+        <div className="mode-wrap" onMouseLeave={() => setPeek(null)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPeek(null); }}>
           <div className="mode-switch" role="group" aria-label={t('picker.look')}>
             <button type="button" aria-pressed={mode === 'px'} aria-describedby={peek ? 'mode-preview' : undefined}
               onMouseEnter={() => setPeek('px')} onFocus={() => setPeek('px')} onClick={() => setMode('px')}>PIXEL</button>
