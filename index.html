@@ -16,6 +16,12 @@
         document.documentElement.style.colorScheme = t;
       } catch (e) {}
     </script>
+    <script>
+      // Arayüz modu (Pixel varsayılan; yalnızca 3D seçilip kaydedildiyse 3D)
+      try {
+        document.documentElement.dataset.mode = localStorage.getItem('pic-version') === '3d' ? '3d' : 'px';
+      } catch (e) { document.documentElement.dataset.mode = 'px'; }
+    </script>
   </head>
   <body>
     <div id="root"></div>

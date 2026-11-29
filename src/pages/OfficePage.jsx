@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/index.jsx';
 import { Dog, DogJack, CatTux, CatTortie, CatCalico } from '../components/Art.jsx';
+import { useMode } from '../mode.jsx';
+import { PixelPerson, PixelCatSprite, PixelTree } from '../components/PixelArt.jsx';
 import office from '../data/office.json';
 import { TEXT } from '../data/officeText.js';
 import { getOffice } from '../content/index.js';
@@ -72,11 +74,21 @@ const place = (r) => {
   return { gridRow: r.cell[0] + 2, gridColumn: r.cell[1] + 2 };
 };
 
-const Badge = ({ p, size = 28 }) => (
-  <span className="badge" style={{ background: p.c, width: size, height: size, fontSize: size * (p.ini.length > 1 ? 0.36 : 0.46) }} title={p.name}>
-    {p.ini}
-  </span>
-);
+const Badge = ({ p, size = 28 }) => {
+  const { mode } = useMode();
+  if (mode === 'px') {
+    return (
+      <span className="badge pxb" style={size ? { width: size, height: size } : undefined} title={p.name}>
+        <PixelPerson p={p} size={size || 40} />
+      </span>
+    );
+  }
+  return (
+    <span className="badge" style={{ background: p.c, width: size, height: size, fontSize: size * (p.ini.length > 1 ? 0.36 : 0.46) }} title={p.name}>
+      {p.ini}
+    </span>
+  );
+};
 
 const PET_ART = {
   max: <Dog size={64} />,
@@ -108,6 +120,7 @@ const PersonCard = ({ p, lang, t }) => (
 );
 
 const OfficePage = () => {
+  const { mode } = useMode();
   const { lang: gl, t: tr } = useI18n();
   const pack = getOffice(gl);
   const base0 = gl === 'tr' ? 'tr' : 'en';
@@ -177,6 +190,9 @@ const OfficePage = () => {
           <div className="plan-ground">
             <div className="plan-trees" aria-hidden="true">
               {TREES.map((tr, i) => (
+                mode === 'px' ? (
+                  <span key={i} className="tree pxtree" style={{ left: `${tr.x}%`, top: `${tr.y}%`, width: `${tr.s}%` }}><PixelTree canopy={CANOPY[tr.t]} /></span>
+                ) : (
                 <svg key={i} className="tree" viewBox="0 0 20 24" style={{ left: `${tr.x}%`, top: `${tr.y}%`, width: `${tr.s}%` }}>
                   <ellipse cx="10" cy="21.5" rx="7" ry="2" fill="rgba(0,0,0,.22)" />
                   <rect x="9" y="14" width="2" height="7.5" rx="1" fill="#6b5844" />
@@ -185,6 +201,7 @@ const OfficePage = () => {
                   {tr.k === 0 && <circle cx="14" cy="6.5" r="1.3" fill="#d9a7b5" />}
                   {tr.k === 3 && <circle cx="6" cy="11" r="1.2" fill="#d9a7b5" />}
                 </svg>
+                )
               ))}
             </div>
           <div className="plan" role="group" aria-label={t.planLabel}>
@@ -224,7 +241,7 @@ const OfficePage = () => {
               >🔒</button>
             </div>
             <div className="cat-ring" aria-hidden="true">
-              {CATS.map((c, i) => (<span key={c.name} className="cat" style={{ animationDelay: `${-i * 6}s`, filter: `drop-shadow(0 0 0 ${c.c})` }}>🐈</span>))}
+              {CATS.map((c, i) => (<span key={c.name} className="cat" style={{ animationDelay: `${-i * 6}s`, filter: `drop-shadow(0 0 0 ${c.c})` }}>{mode === 'px' ? <PixelCatSprite color={c.c} size={26} /> : '🐈'}</span>))}
             </div>
             <div className="plan-entry">▲ {t.ui.entrance}</div>
           </div>
