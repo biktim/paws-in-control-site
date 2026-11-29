@@ -30,6 +30,10 @@ export const ModeProvider = ({ children }) => {
   useEffect(() => { document.documentElement.dataset.mode = mode; }, [mode]);
   const setMode = useCallback((m) => {
     const v = m === '3d' ? '3d' : 'px';
+    // Swap the skin in one clean step: suspend CSS transitions for two frames so nothing animates half-way.
+    const root = document.documentElement;
+    root.classList.add('mode-swap');
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('mode-swap')));
     setModeState(v);
     try { window.localStorage.setItem(KEY, v); } catch { /* ignore */ }
   }, []);
