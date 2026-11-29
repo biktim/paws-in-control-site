@@ -25,7 +25,7 @@ const Footer = () => {
           <li><Link to="/anayasa">{t('nav.constitution')}</Link></li>
           <li><Link to="/felsefe">{t('nav.philosophy')}</Link></li>
           <li><Link to="/docs">{t('nav.docs')}</Link></li>
-          <li><Link to="/ofis-sec">{t('picker.look')}</Link></li>
+          <li><Link to="/choose-your-office">{t('picker.look')}</Link></li>
           <li><a href="https://github.com/biktim/paws-in-control" target="_blank" rel="noreferrer">GitHub</a></li>
         </ul>
       </div>
