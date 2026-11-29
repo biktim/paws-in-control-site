@@ -2,7 +2,7 @@ import React from 'react';
 import { useMode } from '../mode.jsx';
 import { PixelPaw } from './PixelArt.jsx';
 
-// Basit, özgün pati ikonu (inline SVG).
+// Simple, original paw icon (inline SVG).
 const PawIcon = ({ size = 24, color = 'currentColor' }) => {
   const { mode } = useMode();
   if (mode === 'px' && color === 'currentColor') return <PixelPaw size={size} />;

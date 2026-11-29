@@ -3,12 +3,12 @@ import React, { createContext, useContext, useEffect, useState, useCallback } fr
 const KEY = 'pic-theme';
 const ThemeContext = createContext(null);
 
-// Varsayılan: koyu tema
+// Default: dark theme
 const initial = () => {
   try {
     const s = window.localStorage.getItem(KEY);
     if (s === 'light' || s === 'dark') return s;
-  } catch { /* yoksay */ }
+  } catch { /* ignore */ }
   return 'dark';
 };
 
@@ -20,7 +20,7 @@ export const ThemeProvider = ({ children }) => {
   }, [theme]);
   const setTheme = useCallback((th) => {
     setThemeState(th);
-    try { window.localStorage.setItem(KEY, th); } catch { /* yoksay */ }
+    try { window.localStorage.setItem(KEY, th); } catch { /* ignore */ }
   }, []);
   const toggle = useCallback(() => setTheme(theme === 'dark' ? 'light' : 'dark'), [theme, setTheme]);
   return <ThemeContext.Provider value={{ theme, setTheme, toggle }}>{children}</ThemeContext.Provider>;

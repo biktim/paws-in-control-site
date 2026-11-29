@@ -1,4 +1,4 @@
-/* Tema değişkenleri: varsayılan koyu, [data-theme=light] açık */
+/* Theme variables: dark by default, [data-theme=light] for light */
 :root,
 :root[data-theme='dark'] {
   --color-primary: #5fd38a;
@@ -51,7 +51,7 @@ body {
   transition: background-color 0.25s, color 0.25s;
 }
 
-/* Hafif pati deseni (tüm sayfada) */
+/* Subtle paw pattern (on every page) */
 body::before {
   content: '';
   position: fixed;
@@ -68,7 +68,7 @@ body::before {
 
 a { color: var(--color-primary); }
 
-/* Ortak sayfa stilleri */
+/* Shared page styles */
 .page-container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
 .page-container h1 { color: var(--color-primary); font-size: 2.4em; margin-top: 0; }
 .page-container h2 { color: var(--color-text-dark); margin-top: 40px; }
@@ -81,7 +81,7 @@ a { color: var(--color-primary); }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
 
-/* Metin seçimi kapalı; form alanlarında açık */
+/* Text selection is off; on in form fields */
 body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 input, textarea { -webkit-user-select: text; user-select: text; }
 

@@ -1,6 +1,6 @@
 import React from 'react';
 
-// Batur Bıktım — özgün monogram: "B" harfi + patili iz
+// Batur Bıktım — original monogram: the letter "B" + a paw print
 const MakerLogo = ({ size = 40 }) => (
   <svg viewBox="0 0 120 120" width={size} height={size} role="img" aria-label="Batur Bıktım">
     <circle cx="60" cy="60" r="56" fill="var(--surface)" stroke="var(--color-primary)" strokeWidth="4" />

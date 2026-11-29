@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-// Sayfa değişince en üste, #bölüm varsa o bölüme kaydırır.
+// On route change, scroll to the top, or to the #section if there is one.
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
   useEffect(() => {

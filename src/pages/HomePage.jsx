@@ -4,6 +4,8 @@ import { HeroArt, ShieldArt, PuzzleArt, SnakeArt, MiniPlan, ScrollArt, Cat, CatT
 import { useI18n } from '../i18n/index.jsx';
 import office from '../data/office.json';
 import Gallery from '../components/Gallery.jsx';
+import { useMode } from '../mode.jsx';
+import { PixelCat, SmoothCat } from '../components/PixelArt.jsx';
 import './HomePage.css';
 
 const LAYER_ICONS = ['🚪', '✍️', '🛡️', '⛓️', '👁️', '🐈', '🪤', '🔏'];
@@ -12,6 +14,7 @@ const PEOPLE = office.PEOPLE;
 const HomePage = () => {
   const navigate = useNavigate();
   const { t } = useI18n();
+  const { mode } = useMode();
   const layers = t('layerNames');
   const reel = [...PEOPLE, ...PEOPLE];
 
@@ -34,6 +37,23 @@ const HomePage = () => {
         {[[29, t('home.statChars'), '🐾', '/ofis#rehber'], [office.ROOMS.length, t('home.statRooms'), '🏠', '/ofis'], [8, t('home.statLayers'), '🛡️', '/ofis#katmanlar'], [20, t('home.statArticles'), '📜', '/anayasa']].map(([n, l, i, to]) => (
           <Link className="stat" to={to} key={l}><span className="stat-ico" aria-hidden="true">{i}</span><b>{n}</b><span>{l}</span></Link>
         ))}
+      </section>
+
+      <section className="home-pick" aria-labelledby="home-pick-h">
+        <div className="hp-art" aria-hidden="true">
+          <span className="hp-half hp-px"><PixelCat size={150} /></span>
+          <span className="hp-half hp-3d"><SmoothCat size={150} /></span>
+        </div>
+        <div className="hp-copy">
+          <span className="hp-kicker">{t('picker.kicker')}</span>
+          <h2 id="home-pick-h">{t('picker.title')}</h2>
+          <p>{t('picker.sub')}</p>
+          <div className="hp-btns">
+            <Link className={`hp-btn px${mode === 'px' ? ' cur' : ''}`} to="/pixel">{t('picker.pxT')} <small>{t('picker.rec')}</small></Link>
+            <Link className={`hp-btn d3${mode === '3d' ? ' cur' : ''}`} to="/3d">{t('picker.d3T')}</Link>
+            <Link className="hp-more" to="/ofis-sec">{t('picker.look')} →</Link>
+          </div>
+        </div>
       </section>
 
       <section className="philosophy-section">

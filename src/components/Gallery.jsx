@@ -7,8 +7,8 @@ const SHOTS = ['mandala', 'overview', 'security', 'alarm', 'catcorner'];
 const Gallery = () => {
   const { t } = useI18n();
   const caps = t('gallery.items');
-  const [hover, setHover] = useState(null);   // fare ile üzerine gelinen
-  const [open, setOpen] = useState(null);     // tıklanınca / dokununca açılan
+  const [hover, setHover] = useState(null);   // hovered with the mouse
+  const [open, setOpen] = useState(null);     // opened by click / tap
 
   const step = useCallback((d) => setOpen((i) => (i == null ? i : (i + d + SHOTS.length) % SHOTS.length)), []);
   useEffect(() => {

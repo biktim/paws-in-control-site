@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useRef } from 'react';
 
-// Sabit ölçülü kutu: içindeki yazı her dilde aynı kutuya sığar, yalnızca font boyutu değişir.
-// Kutunun boyutu CSS'ten gelir (width/height); max..min arasında en büyük sığan boyut seçilir.
+// Fixed-size box: the text fits the same box in every language; only the font size changes.
+// The box size comes from CSS (width/height); the largest size between max and min that fits is chosen.
 const FitBox = ({ max = 16, min = 8, as: Tag = 'div', className = '', line = false, children, ...rest }) => {
   const box = useRef(null);
   const key = typeof children === 'string' ? children : JSON.stringify(children);

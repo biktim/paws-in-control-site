@@ -1,12 +1,12 @@
-/* Mod derisi: yalnızca görünüm (kenar, gölge, köşe). Yerleşim, yazı tipi ve boyutlar iki modda da aynıdır. */
+/* Mode skin: appearance only (borders, shadows, corners). Layout, fonts and sizes are identical in both modes. */
 
-/* header: PIXEL | 3D anahtarı */
+/* header: PIXEL | 3D switch */
 .mode-switch { display: inline-flex; border: 1px solid var(--border); background: var(--surface); }
 .mode-switch button { font: inherit; font-size: .8em; font-weight: 700; letter-spacing: .06em; width: 60px; height: 32px; border: 0; background: transparent; color: var(--color-text-light); cursor: pointer; }
 .mode-switch button[aria-pressed='true'] { background: var(--color-primary); color: var(--on-primary); }
 html[data-mode='3d'] .mode-switch { border-radius: 999px; overflow: hidden; }
 
-/* ---------- PIXEL: sert kenar, kare köşe, basamaklı gölge ---------- */
+/* ---------- PIXEL: hard edges, square corners, stepped shadows ---------- */
 html[data-mode='px'] body *:not(.keep-round),
 html[data-mode='px'] body *::before,
 html[data-mode='px'] body *::after { border-radius: 0 !important; }
@@ -31,14 +31,14 @@ html[data-mode='px'] .pick-card { box-shadow: 6px 6px 0 var(--color-shadow); }
 html[data-mode='px'] .pick-card:hover { transform: translate(6px, 6px); box-shadow: none; border-color: var(--color-primary); }
 html[data-mode='px'] .pick-card.px { border-color: var(--color-primary); }
 
-/* ---------- 3D: yumuşak köşe, derin gölge, parlak yüzey ---------- */
+/* ---------- 3D: soft corners, deep shadows, glossy surfaces ---------- */
 html[data-mode='3d'] .pick-card { border-radius: 22px; box-shadow: 0 18px 40px var(--color-shadow), inset 0 1px 0 rgba(255, 255, 255, .12); background: linear-gradient(160deg, color-mix(in srgb, var(--color-primary) 14%, var(--surface)), var(--surface)); }
 html[data-mode='3d'] .pick-card:hover { transform: translateY(-4px); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 55%, transparent), 0 24px 46px var(--color-shadow); }
 html[data-mode='3d'] .pick-cta { border-radius: 999px; background: linear-gradient(#6be39a, #3fc27a); box-shadow: 0 6px 14px var(--color-shadow), inset 0 1px 0 rgba(255,255,255,.5); }
 html[data-mode='3d'] .pick-hero { border-radius: 24px; }
 html[data-mode='3d'] .pick-chip, html[data-mode='3d'] .pick-rec, html[data-mode='3d'] .pick-hero .tag { border-radius: 999px; }
 
-/* ---------- /ofis: Pixel deri (aynı veri, aynı ızgara) ---------- */
+/* ---------- /ofis: pixel skin (same data, same grid) ---------- */
 html[data-mode='px'] .plan-ground { border-radius: 0 !important; background: color-mix(in srgb, #6f8f62 38%, var(--surface)); clip-path: polygon(10% 0, 90% 0, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0 90%, 0 10%); }
 html[data-mode='px'] .plan-yy { clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); box-shadow: none; }
 html[data-mode='px'] .plan-grid { filter: none; image-rendering: pixelated; }
@@ -56,7 +56,7 @@ html[data-mode='px'] .cat { animation-timing-function: steps(24); }
 html[data-mode='px'] .rt { text-shadow: none; }
 html[data-mode='px'] .room.garden .ricon { animation-timing-function: steps(8); }
 
-/* Üst çubuk: geniş ekranda tek satır (dil değişince sayfa kaymaz); dar ekranda menü kendi satırında */
+/* Top bar: single row on wide screens (so changing language never shifts the page); nav on its own row on narrow screens */
 @media (min-width: 1180px) {
   .site-header { flex-wrap: nowrap; gap: 12px clamp(8px, 1.2vw, 24px); }
   .site-nav { flex-wrap: nowrap; gap: 8px clamp(8px, 1vw, 20px); font-size: clamp(.84em, 1.15vw, 1em); }
@@ -68,6 +68,51 @@ html[data-mode='px'] .room.garden .ricon { animation-timing-function: steps(8); 
 @media (max-width: 760px) { .site-nav { flex-wrap: nowrap; justify-content: flex-start; gap: 8px 18px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; } .site-nav::-webkit-scrollbar { display: none; } }
 .site-nav a, .site-logo { white-space: nowrap; }
 
-/* Sabit yükseklik: yazı tipi yedeği (CJK) satır yüksekliğini değiştirse de sayfa kaymasın */
+/* Fixed height: a CJK font fallback must not change the line height and shift the page */
 .back-link { height: 33px; line-height: 1; box-sizing: border-box; }
 .site-nav a { line-height: 1.3; }
+
+/* ---------- PIXEL/3D hover preview ---------- */
+.mode-wrap { position: relative; }
+.mode-preview { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; width: 270px; height: 226px; padding: 12px; display: grid; grid-template-rows: 112px 22px 1fr; gap: 6px; background: var(--surface); border: 2px solid var(--border); box-shadow: 0 14px 30px var(--color-shadow); pointer-events: none; text-align: left; }
+.mode-preview::before { content: ''; position: absolute; top: -8px; right: 24px; width: 12px; height: 12px; background: var(--surface); border-left: 2px solid var(--border); border-top: 2px solid var(--border); transform: rotate(45deg); }
+.mp-stage { position: relative; overflow: hidden; background: var(--color-background); }
+.mp-plan { position: absolute; inset: 10px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); gap: 4px; }
+.mp-room { display: grid; place-items: center; font-size: 10px; font-weight: 700; color: rgba(0,0,0,.55); }
+.mp-stage.px .mp-room { box-shadow: inset 0 0 0 2px #141414, inset -2px -2px 0 rgba(0,0,0,.25); }
+.mp-stage.d3 { background: radial-gradient(ellipse at 40% 20%, color-mix(in srgb, var(--color-primary) 30%, var(--surface)), var(--color-background)); perspective: 420px; }
+.mp-stage.d3 .mp-plan { inset: 18px 22px; transform: rotateX(52deg) rotateZ(-24deg); transform-style: preserve-3d; gap: 5px; }
+.mp-stage.d3 .mp-room { border-radius: 6px; box-shadow: 0 6px 0 rgba(0,0,0,.35), 0 10px 14px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.4); }
+.mp-sprites { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 6px; }
+.mp-title { height: 22px; color: var(--color-text-dark); }
+.mp-desc { margin: 0; color: var(--color-text-light); }
+.mode-preview .fbox.left { justify-content: flex-start; text-align: left; }
+html[data-mode='px'] .mode-preview { box-shadow: 5px 5px 0 var(--color-shadow); }
+html[data-mode='3d'] .mode-preview { border-radius: 16px; }
+html[data-mode='3d'] .mode-preview .mp-stage { border-radius: 10px; }
+@media (hover: none), (max-width: 760px) { .mode-preview { display: none; } }
+@media (prefers-reduced-motion: no-preference) { .mode-preview { animation: mp-in .12s ease-out; } @keyframes mp-in { from { opacity: 0; transform: translateY(-4px); } } }
+
+/* ---------- Pixel: hard shadows + thick borders on the other pages ---------- */
+html[data-mode='px'] .scn-card,
+html[data-mode='px'] .docs-sec,
+html[data-mode='px'] .docs-toc,
+html[data-mode='px'] .principle-card,
+html[data-mode='px'] .feature-card,
+html[data-mode='px'] .explore-card,
+html[data-mode='px'] .layer-card,
+html[data-mode='px'] .stat,
+html[data-mode='px'] .hero-section,
+html[data-mode='px'] .docs-q,
+html[data-mode='px'] .docs-note { border-width: 2px; box-shadow: 5px 5px 0 var(--color-shadow); }
+html[data-mode='px'] .scn-card:hover, html[data-mode='px'] .feature-card:hover, html[data-mode='px'] .explore-card:hover,
+html[data-mode='px'] .stat:hover, html[data-mode='px'] .principle-card:hover { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--color-shadow); }
+html[data-mode='px'] .hero-section { box-shadow: 8px 8px 0 var(--color-shadow); }
+html[data-mode='px'] .hero-art > svg, html[data-mode='px'] .pet { filter: none; }
+html[data-mode='px'] .hero-glow { display: none; }
+
+/* ---------- 3D: soft, glossy surfaces ---------- */
+html[data-mode='3d'] .scn-card,
+html[data-mode='3d'] .docs-sec,
+html[data-mode='3d'] .principle-card,
+html[data-mode='3d'] .stat { box-shadow: 0 12px 28px var(--color-shadow), inset 0 1px 0 rgba(255, 255, 255, .08); }

@@ -5,7 +5,7 @@ import { useI18n } from '../i18n/index.jsx';
 import { useTheme } from '../theme.jsx';
 import './Assistant.css';
 
-// Çok dilli anahtar kelimeler (yazılan dil ne olursa olsun eşleşir)
+// Multilingual keywords (match regardless of the language typed)
 const KEYS = {
   hello: ['merhaba', 'selam', 'hello', 'hi ', 'hey', 'bonjour', 'salut', 'hola', 'hallo', 'olá', 'oi ', '你好', 'привет', 'здравств', 'ciao', 'cześć', 'czesc', 'привіт', 'γεια', 'こんにちは', '안녕', 'नमस्ते', 'xin chào', 'halo', "bonġu", "bonswa", "bongu"],
   scenarios: ['senaryo', 'scenario', 'scénario', 'escenario', 'szenario', 'cenário', 'cenario', '场景', 'сценари', 'scenari', 'scenariusz', 'сценарі', 'σενάρ', 'シナリオ', '시나리오', 'परिदृश्य', 'kịch bản', 'skenario', "xenarj"],
@@ -56,7 +56,7 @@ const Assistant = () => {
 
   const greet = () => [{ from: 'bot', text: t('bot.greet') }];
 
-  // Dil değişince karşılama metnini yenile
+  // Refresh the greeting when the language changes
   useEffect(() => { setMsgs((m) => (m.length <= 1 ? greet() : m)); }, [lang]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (msgs.length === 0) setMsgs(greet()); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight; }, [msgs, open]);

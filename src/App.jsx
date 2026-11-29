@@ -15,7 +15,7 @@ import ScenariosPage from './pages/ScenariosPage.jsx';
 import BackLink from './components/BackLink.jsx';
 import PickerPage from './pages/PickerPage.jsx';
 
-// /pixel ve /3d: modu seçip ofis sayfasına yönlendirir
+// /pixel and /3d: set the mode, then redirect to the office page
 const ModeRedirect = ({ to }) => {
   const { setMode } = useMode();
   React.useEffect(() => { setMode(to); }, [to, setMode]);

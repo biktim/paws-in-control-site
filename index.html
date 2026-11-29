@@ -8,7 +8,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Paws in Control</title>
     <script>
-      // Boyamadan önce temayı uygula (varsayılan: koyu); yanıp sönmeyi önler
+      // Apply the theme before first paint (default: dark) to avoid a flash
       try {
         var t = localStorage.getItem('pic-theme');
         if (t !== 'light' && t !== 'dark') t = 'dark';
@@ -17,7 +17,7 @@
       } catch (e) {}
     </script>
     <script>
-      // Arayüz modu (Pixel varsayılan; yalnızca 3D seçilip kaydedildiyse 3D)
+      // UI mode (Pixel by default; 3D only if it was chosen and saved)
       try {
         document.documentElement.dataset.mode = localStorage.getItem('pic-version') === '3d' ? '3d' : 'px';
       } catch (e) { document.documentElement.dataset.mode = 'px'; }

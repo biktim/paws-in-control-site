@@ -1,6 +1,6 @@
 import React from 'react';
 
-/* Özgün illüstrasyonlar (SVG): yin-yang, kedi, köpek, ikonlar, mini kat planı */
+/* Original illustrations (SVG): yin-yang, cats, dogs, icons, mini floor plan */
 
 export const YinYang = ({ size = 120, dark = '#2b3a33', light = '#eaf2ee', className = '' }) => {
   const r = 50;
@@ -15,7 +15,7 @@ export const YinYang = ({ size = 120, dark = '#2b3a33', light = '#eaf2ee', class
   );
 };
 
-/* --- Gerçekçi evcil hayvan illüstrasyonları (özgün, SVG; degrade, tüy dokusu, ışık-gölge) --- */
+/* --- Realistic pet illustrations (original, SVG; gradients, fur texture, light and shadow) --- */
 const clamp = (n) => Math.max(0, Math.min(255, Math.round(n)));
 const shade = (hex, amt) => {
   const h = hex.replace('#', '');
@@ -56,13 +56,13 @@ export const CatReal = ({ fur = '#8a8f98', eye = '#9ee37d', size = 90, className
         <linearGradient id={`n${uid}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f2a3b2" /><stop offset="1" stopColor="#c76a82" /></linearGradient>
         <linearGradient id={`f${uid}`} x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stopColor="#fff" /><stop offset="1" stopColor="#000" /></linearGradient><mask id={`k${uid}`} maskUnits="userSpaceOnUse" x="0" y="80" width="120" height="40"><rect x="0" y="80" width="120" height="40" fill={`url(#f${uid})`} /></mask><clipPath id={`c${uid}`}><path d="M60 22C36 22 18 40 18 64c0 20 18 34 42 34s42-14 42-34C102 40 84 22 60 22Z" /></clipPath>
       </defs>
-      {/* gövde / göğüs */}
+      {/* body / chest */}
       <g mask={`url(#k${uid})`}>
       <path d="M26 118c0-18 12-30 34-30s34 12 34 30Z" fill={`url(#b${uid})`} />
       <Fur cx={60} cy={108} rx={28} ry={12} count={40} len={6} color={dark} seed={7} op={0.4} />
       <path d="M48 92c4 8 20 8 24 0-2 10-6 16-12 16s-10-6-12-16Z" fill={pale} opacity=".55" />
       </g>
-      {/* kulaklar */}
+      {/* ears */}
       <g>
         <path d="M20 54C14 36 16 18 22 10c3-2 6-1 9 1l18 15c-12 4-22 14-29 28Z" fill={`url(#h${uid})`} />
         <path d="M100 54c6-18 4-36-2-44-3-2-6-1-9 1L71 26c12 4 22 14 29 28Z" fill={`url(#h${uid})`} />
@@ -73,26 +73,26 @@ export const CatReal = ({ fur = '#8a8f98', eye = '#9ee37d', size = 90, className
         <Fur cx={27} cy={40} rx={6} ry={9} count={9} len={5} color={pale} seed={3} op={0.8} w={0.8} />
         <Fur cx={93} cy={40} rx={6} ry={9} count={9} len={5} color={pale} seed={5} op={0.8} w={0.8} />
       </g>
-      {/* kafa */}
+      {/* head */}
       <path d="M60 22C36 22 18 40 18 64c0 20 18 34 42 34s42-14 42-34C102 40 84 22 60 22Z" fill={`url(#h${uid})`} />
       <g clipPath={`url(#c${uid})`}>
         <Fur cx={60} cy={62} rx={42} ry={40} count={220} len={7} color={dark} seed={11} op={0.28} />
         <Fur cx={60} cy={58} rx={40} ry={36} count={160} len={6} color={pale} seed={13} op={0.3} />
-        {/* alın şeritleri (tekir deseni) */}
+        {/* forehead stripes (tabby pattern) */}
         <g fill="none" stroke={stripe} strokeOpacity={pale_ ? 0.25 : 0.55} strokeWidth="3" strokeLinecap="round">
           <path d="M60 24v14M52 26l3 12M68 26l-3 12" />
           <path d="M20 58h11M21 66l10-1M100 58H89M99 66l-10-1" />
         </g>
-        {/* yanak tüyü */}
+        {/* cheek fur */}
         <path d="M18 70l10 4-9 3 10 3-8 5" fill="none" stroke={light} strokeOpacity=".7" strokeWidth="1.6" strokeLinecap="round" />
         <path d="M102 70l-10 4 9 3-10 3 8 5" fill="none" stroke={light} strokeOpacity=".7" strokeWidth="1.6" strokeLinecap="round" />
       </g>
-      {/* ağız bölgesi */}
+      {/* muzzle area */}
       <ellipse cx="49" cy="78" rx="14" ry="11" fill={`url(#m${uid})`} />
       <ellipse cx="71" cy="78" rx="14" ry="11" fill={`url(#m${uid})`} />
       <ellipse cx="60" cy="90" rx="11" ry="7" fill={pale} opacity=".85" />
       <Fur cx={60} cy={80} rx={24} ry={12} count={50} len={3} color={mid} seed={21} op={0.35} w={0.7} />
-      {/* gözler */}
+      {/* eyes */}
       {[[40, 1], [80, -1]].map(([x, s]) => (
         <g key={x}>
           <path d={`M${x - 13 * s} ${57 + 1}C${x - 7 * s} ${46} ${x + 6 * s} ${45} ${x + 14 * s} ${56}C${x + 7 * s} ${68} ${x - 6 * s} ${68} ${x - 13 * s} ${58}Z`} fill="#0d0d0d" opacity=".5" transform="translate(0 1)" />
@@ -104,11 +104,11 @@ export const CatReal = ({ fur = '#8a8f98', eye = '#9ee37d', size = 90, className
           <circle cx={x + 5 * s} cy="61" r="1.3" fill="#fff" opacity=".7" />
         </g>
       ))}
-      {/* burun ve ağız */}
+      {/* nose and mouth */}
       <path d="M53 71h14c1 0 1.6 1 1 2l-6.4 7c-.4.5-1.2.5-1.6 0L52 73c-.6-1 0-2 1-2Z" fill={`url(#n${uid})`} />
       <path d="M56 72.4h8" stroke="#fff" strokeOpacity=".55" strokeWidth="1.4" strokeLinecap="round" />
       <path d="M60 80v5M60 85c-3 4-9 4-12 1M60 85c3 4 9 4 12 1" fill="none" stroke="#3a2a2a" strokeWidth="1.5" strokeLinecap="round" opacity=".8" />
-      {/* bıyıklar */}
+      {/* whiskers */}
       <g fill="none" stroke="#fff" strokeOpacity=".85" strokeWidth=".9" strokeLinecap="round">
         <path d="M44 78C30 74 18 74 6 77M44 82C30 82 18 85 8 90M45 74C33 68 22 66 12 66" />
         <path d="M76 78c14-4 26-4 38-1M76 82c14 0 26 3 36 8M75 74c12-6 23-8 33-8" />
@@ -116,7 +116,7 @@ export const CatReal = ({ fur = '#8a8f98', eye = '#9ee37d', size = 90, className
       <g fill="none" stroke="#000" strokeOpacity=".18" strokeWidth=".9" strokeLinecap="round">
         <path d="M44 79C30 75 18 75 6 78M76 79c14-4 26-4 38-1" />
       </g>
-      {/* hafif göz altı gölgesi */}
+      {/* soft shadow under the eyes */}
       <path d="M26 64c4 8 10 12 18 12M94 64c-4 8-10 12-18 12" fill="none" stroke={dark} strokeOpacity=".18" strokeWidth="3" strokeLinecap="round" />
     </svg>
   );
@@ -135,31 +135,31 @@ export const DogReal = ({ fur = '#c9a27a', ear = '#7a5638', size = 90, className
         <radialGradient id={`n${uid}`} cx="40%" cy="30%" r="70%"><stop offset="0" stopColor="#5b5b5f" /><stop offset=".4" stopColor="#1d1d20" /><stop offset="1" stopColor="#050505" /></radialGradient>
         <linearGradient id={`f${uid}`} x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stopColor="#fff" /><stop offset="1" stopColor="#000" /></linearGradient><mask id={`k${uid}`} maskUnits="userSpaceOnUse" x="0" y="80" width="120" height="40"><rect x="0" y="80" width="120" height="40" fill={`url(#f${uid})`} /></mask><linearGradient id={`t${uid}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f08a98" /><stop offset="1" stopColor="#d4566b" /></linearGradient>
       </defs>
-      {/* göğüs tüyü */}
+      {/* chest fur */}
       <g mask={`url(#k${uid})`}>
       <path d="M24 118c0-18 14-30 36-30s36 12 36 30Z" fill={`url(#h${uid})`} />
       <Fur cx={60} cy={108} rx={30} ry={12} count={50} len={7} color={dark} seed={4} op={0.4} />
       <path d="M46 92c4 10 24 10 28 0-1 10-7 18-14 18s-13-8-14-18Z" fill={pale} opacity=".8" />
       </g>
-      {/* arka kulak katmanı */}
+      {/* back ear layer */}
       <path d="M26 30C10 34 4 62 12 88c3 6 10 8 15 4 8-8 10-28 8-48Z" fill={`url(#ea${uid})`} />
       <path d="M94 30c16 4 22 32 14 58-3 6-10 8-15 4-8-8-10-28-8-48Z" fill={`url(#ea${uid})`} />
       <Fur cx={20} cy={62} rx={8} ry={24} count={34} len={8} color={earD} seed={9} op={0.55} w={1} />
       <Fur cx={100} cy={62} rx={8} ry={24} count={34} len={8} color={earD} seed={12} op={0.55} w={1} />
       <Fur cx={19} cy={52} rx={6} ry={16} count={16} len={6} color={earL} seed={15} op={0.5} w={0.9} />
       <Fur cx={101} cy={52} rx={6} ry={16} count={16} len={6} color={earL} seed={17} op={0.5} w={0.9} />
-      {/* kafa */}
+      {/* head */}
       <path d="M60 18C38 18 24 34 24 58c0 22 16 38 36 38s36-16 36-38c0-24-14-40-36-40Z" fill={`url(#h${uid})`} />
       <Fur cx={60} cy={56} rx={36} ry={36} count={230} len={7} color={dark} seed={19} op={0.28} />
       <Fur cx={60} cy={44} rx={30} ry={24} count={150} len={6} color={light} seed={23} op={0.32} />
-      {/* alın çizgisi / stop */}
+      {/* forehead line / stop */}
       <path d="M60 24v22" stroke={shade(fur, 0.35)} strokeOpacity=".45" strokeWidth="5" strokeLinecap="round" />
-      {/* burun-ağız uzantısı */}
+      {/* nose-muzzle extension */}
       <path d="M38 70c0-12 10-18 22-18s22 6 22 18c0 14-8 28-22 28S38 84 38 70Z" fill={`url(#s${uid})`} />
       <Fur cx={60} cy={78} rx={20} ry={16} count={60} len={3} color={shade('#f3e6d4', -0.3)} seed={27} op={0.35} w={0.7} />
-      {/* kaşlar (nokta) */}
+      {/* eyebrows (dots) */}
       <circle cx="40" cy="40" r="1.6" fill={dark} opacity=".55" /><circle cx="80" cy="40" r="1.6" fill={dark} opacity=".55" />
-      {/* gözler */}
+      {/* eyes */}
       {[42, 78].map((x) => (
         <g key={x}>
           <ellipse cx={x} cy="50" rx="7.2" ry="6.6" fill="#1b0f08" opacity=".35" transform="translate(0 1)" />
@@ -171,23 +171,23 @@ export const DogReal = ({ fur = '#c9a27a', ear = '#7a5638', size = 90, className
           <path d={`M${x - 7.4} 48.6C${x - 3} 43 ${x + 3} 43 ${x + 7.4} 48.6`} fill="none" stroke={dark} strokeOpacity=".85" strokeWidth="1.6" strokeLinecap="round" />
         </g>
       ))}
-      {/* burun */}
+      {/* nose */}
       <path d="M50 66c0-3 4-5 10-5s10 2 10 5c0 4-5 8-10 8s-10-4-10-8Z" fill={`url(#n${uid})`} />
       <ellipse cx="56" cy="64" rx="3.8" ry="1.6" fill="#fff" opacity=".45" />
       <path d="M55 69.6c.6 1 1.6 1.2 2.4.6M65 69.6c-.6 1-1.6 1.2-2.4.6" fill="none" stroke="#000" strokeOpacity=".6" strokeWidth="1.1" strokeLinecap="round" />
-      {/* ağız, dil */}
+      {/* mouth, tongue */}
       <path d="M60 74v6" stroke="#2a1a14" strokeWidth="1.6" strokeLinecap="round" />
       <path d="M46 80c4 5 10 5 14 0 4 5 10 5 14 0" fill="none" stroke="#2a1a14" strokeWidth="1.6" strokeLinecap="round" />
       <path d="M52 82c0 10 4 14 8 14s8-4 8-14c-4 2-12 2-16 0Z" fill={`url(#t${uid})`} />
       <path d="M60 83v10" stroke="#b03c52" strokeWidth="1.2" strokeLinecap="round" opacity=".7" />
       <path d="M54.5 85c1-1 3-1.2 4-.6" stroke="#fff" strokeOpacity=".4" strokeWidth="1.3" strokeLinecap="round" fill="none" />
-      {/* bıyık noktaları */}
+      {/* whisker dots */}
       <g fill={dark} opacity=".4"><circle cx="48" cy="74" r=".9" /><circle cx="52" cy="76" r=".9" /><circle cx="72" cy="74" r=".9" /><circle cx="68" cy="76" r=".9" /></g>
     </svg>
   );
 };
 
-/* --- Animasyon filmi tarzı (özgün karakterler): iri parlak gözler, yumuşak hatlar, sevimli oranlar --- */
+/* --- Animated-film style (original characters): big shiny eyes, soft lines, cute proportions --- */
 const toonEye = (uid, x, s, iris, r = 1) => (
   <g key={x}>
     <ellipse cx={x} cy="60" rx={14 * r} ry={17 * r} fill="#fff" />
@@ -224,7 +224,7 @@ export const CatToon = ({ fur = '#8a8f98', eye = '#6fd16a', size = 90, className
         {calico && <ellipse cx="84" cy="112" rx="12" ry="9" fill="#4a3426" opacity=".9" />}
       </g>
       {collar && <path d="M40 94c12 9 28 9 40 0" fill="none" stroke={collar} strokeWidth="5" strokeLinecap="round" />}
-      {/* kulaklar */}
+      {/* ears */}
       <path d="M16 56C8 36 10 14 20 6c3-2 6-1 9 1l22 16C34 28 22 40 16 56Z" fill={`url(#h${uid})`} stroke={line} strokeOpacity=".4" strokeWidth="1.6" strokeLinejoin="round" />
       <path d="M104 56c8-20 6-42-4-50-3-2-6-1-9 1L69 23c17 5 29 17 35 33Z" fill={`url(#h${uid})`} stroke={line} strokeOpacity=".4" strokeWidth="1.6" strokeLinejoin="round" />
       {calico && <path d="M16 56C8 36 10 14 20 6c3-2 6-1 9 1l22 16C34 28 22 40 16 56Z" fill="#e8923a" opacity=".95" />}
@@ -232,9 +232,9 @@ export const CatToon = ({ fur = '#8a8f98', eye = '#6fd16a', size = 90, className
       {tortie && <path d="M16 56C8 36 10 14 20 6c3-2 6-1 9 1l22 16C34 28 22 40 16 56Z" fill="#d9822b" opacity=".95" />}
       <path d="M21 46c-3-12-2-24 3-32l15 12c-8 4-14 11-18 20Z" fill="#f4a8b8" />
       <path d="M99 46c3-12 2-24-3-32L81 26c8 4 14 11 18 20Z" fill="#f4a8b8" />
-      {/* kafa */}
+      {/* head */}
       <path d="M60 18C28 18 8 38 8 66c0 22 22 36 52 36s52-14 52-36c0-28-20-48-52-48Z" fill={`url(#h${uid})`} stroke={line} strokeOpacity=".4" strokeWidth="1.8" />
-      {/* smokin deseni: beyaz alev, beyaz çene ve göğüs */}
+      {/* tuxedo pattern: white blaze, white chin and chest */}
       {tux && <path d="M60 50C57 60 55 68 52 78h16c-3-10-5-18-8-28Z" fill="#f7f7f4" />}
       {calico && (
         <g clipPath={`url(#cl${uid})`}>
@@ -252,17 +252,17 @@ export const CatToon = ({ fur = '#8a8f98', eye = '#6fd16a', size = 90, className
           <path d="M12 44C20 28 36 20 46 20C42 32 32 42 18 48Z" fill="#d9822b" opacity=".9" />
         </g>
       )}
-      {/* alın deseni */}
+      {/* forehead pattern */}
       {!pal && <g fill="none" stroke={shade(fur, -0.5)} strokeOpacity=".55" strokeWidth="3.4" strokeLinecap="round"><path d="M60 22v13M50 24l3 11M70 24l-3 11" /><path d="M10 62h9M12 72l8-2M110 62h-9M108 72l-8-2" /></g>}
-      {/* yanak ve ağız bölgesi */}
+      {/* cheek and muzzle area */}
       <ellipse cx="46" cy="84" rx="17" ry="12" fill={`url(#m${uid})`} />
       <ellipse cx="74" cy="84" rx="17" ry="12" fill={`url(#m${uid})`} />
       <ellipse cx="22" cy="80" rx="9" ry="5.5" fill="#ff8aa0" opacity=".4" />
       <ellipse cx="98" cy="80" rx="9" ry="5.5" fill="#ff8aa0" opacity=".4" />
-      {/* gözler */}
+      {/* eyes */}
       {toonEye(uid, 37, 1, eye, 1.1)}
       {toonEye(uid, 83, -1, eye, 1.1)}
-      {/* burun, ağız */}
+      {/* nose, mouth */}
       <path d="M54 76h12c1.4 0 2 1.2 1.2 2.3l-5.2 6c-.6.7-1.6.7-2.2 0l-5.2-6C52 77.2 52.6 76 54 76Z" fill="#f08aa2" stroke="#c4607a" strokeWidth="1" />
       <ellipse cx="58.5" cy="77.5" rx="2.4" ry="1" fill="#fff" opacity=".7" />
       <path d="M60 85v3M60 88c-2.500 3-7 3-9 .5M60 88c2.500 3 7 3 9 .5" fill="none" stroke="#4a3038" strokeWidth="1.8" strokeLinecap="round" />
@@ -298,27 +298,27 @@ export const DogToon = ({ fur = '#d6a56d', ear = '#8a5530', size = 90, className
         <path d="M46 96c4 9 24 9 28 0 0 10-5 18-14 18s-14-8-14-18Z" fill="#fff4e0" opacity=".9" />
         <path d="M44 92c3 6 9 8 16 8s13-2 16-8" fill="none" stroke="#c0392b" strokeWidth="5" strokeLinecap="round" opacity=".9" />
       </g>
-      {/* kulaklar */}
+      {/* ears */}
       <path d="M26 24C8 26-2 54 6 84c3 8 12 10 18 4 8-9 10-34 8-58Z" fill={`url(#ea${uid})`} stroke={line} strokeOpacity=".5" strokeWidth="1.8" strokeLinejoin="round" />
       <path d="M94 24c18 2 28 30 20 60-3 8-12 10-18 4-8-9-10-34-8-58Z" fill={`url(#ea${uid})`} stroke={line} strokeOpacity=".5" strokeWidth="1.8" strokeLinejoin="round" />
       <path d="M22 40c-6 14-6 30-2 42" fill="none" stroke={earL} strokeOpacity=".55" strokeWidth="3" strokeLinecap="round" />
       <path d="M98 40c6 14 6 30 2 42" fill="none" stroke={earL} strokeOpacity=".55" strokeWidth="3" strokeLinecap="round" />
-      {/* kafa */}
+      {/* head */}
       <path d="M60 14C30 14 14 34 14 62c0 24 20 40 46 40s46-16 46-40c0-28-16-48-46-48Z" fill={`url(#h${uid})`} stroke={line} strokeOpacity=".4" strokeWidth="1.8" />
       <path d="M60 18v22" stroke={light} strokeOpacity=".6" strokeWidth="6" strokeLinecap="round" />
-      {/* ağız bölgesi */}
+      {/* muzzle area */}
       <path d="M32 78c0-14 12-22 28-22s28 8 28 22c0 14-10 26-28 26S32 92 32 78Z" fill={`url(#s${uid})`} stroke={line} strokeOpacity=".2" strokeWidth="1.2" />
       <ellipse cx="22" cy="78" rx="8" ry="5" fill="#ff8aa0" opacity=".38" />
       <ellipse cx="98" cy="78" rx="8" ry="5" fill="#ff8aa0" opacity=".38" />
-      {/* kaşlar */}
+      {/* eyebrows */}
       <path d="M26 40c4-4 10-4 14-2M94 40c-4-4-10-4-14-2" fill="none" stroke={dark} strokeWidth="3.2" strokeLinecap="round" />
-      {/* gözler */}
+      {/* eyes */}
       {toonEye(uid, 40, 1, '#6b3d1c', 0.82)}
       {toonEye(uid, 80, -1, '#6b3d1c', 0.82)}
-      {/* burun */}
+      {/* nose */}
       <path d="M48 68c0-5 5-8 12-8s12 3 12 8c0 5-6 9-12 9s-12-4-12-9Z" fill={`url(#n${uid})`} />
       <ellipse cx="54" cy="65" rx="4.8" ry="2" fill="#fff" opacity=".55" />
-      {/* ağız, dil */}
+      {/* mouth, tongue */}
       <path d="M60 77v6" stroke="#2a1a14" strokeWidth="2" strokeLinecap="round" />
       <path d="M44 83c5 6 12 6 16 0 4 6 11 6 16 0" fill="none" stroke="#2a1a14" strokeWidth="2" strokeLinecap="round" />
       <path d="M52 86c0 11 4 16 8 16s8-5 8-16c-5 2-11 2-16 0Z" fill={`url(#t${uid})`} stroke="#b03c52" strokeWidth="1" />
@@ -348,31 +348,31 @@ export const DogFrench = ({ size = 90, className = '', style, collar = '#d8433f'
         <path d="M70 92c10 2 20 10 22 28H76Z" fill={fur} opacity=".9" />
         <path d="M38 98c12 8 32 8 44 0" fill="none" stroke={collar} strokeWidth="6" strokeLinecap="round" />
       </g>
-      {/* yarasa kulaklar */}
+      {/* bat ears */}
       <path d="M30 56C12 40 10 12 20 4c8-3 20 12 30 34Z" fill={`url(#h${uid})`} stroke={dark} strokeOpacity=".6" strokeWidth="1.6" strokeLinejoin="round" />
       <path d="M90 56c18-16 20-44 10-52-8-3-20 12-30 34Z" fill={`url(#h${uid})`} stroke={dark} strokeOpacity=".6" strokeWidth="1.6" strokeLinejoin="round" />
       <path d="M27 46c-8-12-8-28-4-34 6 2 14 12 20 26-5 2-12 4-16 8Z" fill="#f2b5bd" />
       <path d="M93 46c8-12 8-28 4-34-6 2-14 12-20 26 5 2 12 4 16 8Z" fill="#f2b5bd" />
       <path d="M27 46c-6-10-8-22-5-32l3 2c-2 10 0 20 4 26Z" fill="#c9788a" opacity=".5" />
-      {/* kafa */}
+      {/* head */}
       <path d="M60 30C32 30 14 46 14 68c0 22 18 34 46 34s46-12 46-34c0-22-18-38-46-38Z" fill={`url(#h${uid})`} stroke={dark} strokeOpacity=".6" strokeWidth="1.8" />
       <g clipPath={`url(#c${uid})`}>
-        {/* beyaz alev */}
+        {/* white blaze */}
         <path d="M60 30C56 44 55 58 52 76h16c-3-18-4-32-8-46Z" fill={`url(#w${uid})`} />
-        {/* beyaz çene / yanak */}
+        {/* white chin / cheek */}
         <path d="M30 86c6-10 20-12 30-12s24 2 30 12c-4 16-16 22-30 22s-26-6-30-22Z" fill={`url(#w${uid})`} />
         <path d="M14 88c6-8 14-8 20 0-2 10-10 14-20 10Z" fill={`url(#w${uid})`} opacity=".9" />
       </g>
-      {/* alın kırışıklıkları */}
+      {/* forehead wrinkles */}
       <path d="M32 46c6-4 12-4 18-1M70 45c6-3 12-3 18 1" fill="none" stroke={light} strokeOpacity=".5" strokeWidth="2" strokeLinecap="round" />
-      {/* gözler */}
+      {/* eyes */}
       {toonEye(uid, 38, 1, '#4a2a14', 0.78)}
       {toonEye(uid, 82, -1, '#4a2a14', 0.78)}
-      {/* burun */}
+      {/* nose */}
       <path d="M46 72c0-5 6-8 14-8s14 3 14 8c0 5-6 9-14 9s-14-4-14-9Z" fill={`url(#n${uid})`} />
       <ellipse cx="54" cy="69" rx="5.5" ry="2" fill="#fff" opacity=".55" />
       <path d="M55 74c.8 1 2 1.2 3 .6M65 74c-.8 1-2 1.2-3 .6" fill="none" stroke="#000" strokeOpacity=".7" strokeWidth="1.2" strokeLinecap="round" />
-      {/* ağız ve sarkık dudaklar */}
+      {/* mouth and droopy lips */}
       <path d="M60 81v6" stroke="#15151a" strokeWidth="2" strokeLinecap="round" />
       <path d="M40 86c4 8 14 9 20 1 6 8 16 7 20-1" fill="none" stroke="#15151a" strokeWidth="2" strokeLinecap="round" />
       <path d="M52 90c0 7 3 10 8 10s8-3 8-10c-4 2-12 2-16 0Z" fill="#ef8aa0" stroke="#c4607a" strokeWidth="1" />
@@ -402,29 +402,29 @@ export const DogJack = ({ size = 90, className = '', style, collar = '#2f86c9' }
         <path d="M80 96c8 2 14 10 15 24H82Z" fill={`url(#t${uid})`} opacity=".95" />
         <path d="M38 96c12 8 32 8 44 0" fill="none" stroke={collar} strokeWidth="6" strokeLinecap="round" />
       </g>
-      {/* düğme kulaklar */}
+      {/* button ears */}
       <path d="M32 30C20 32 8 48 12 66c14-2 30-14 36-30-4-6-10-8-16-6Z" fill={`url(#t${uid})`} stroke={tanD} strokeOpacity=".6" strokeWidth="1.6" strokeLinejoin="round" />
       <path d="M88 30c12 2 24 18 20 36-14-2-30-14-36-30 4-6 10-8 16-6Z" fill={`url(#t${uid})`} stroke={tanD} strokeOpacity=".6" strokeWidth="1.6" strokeLinejoin="round" />
       <path d="M30 38c-8 4-12 14-12 22 8-2 14-8 18-16Z" fill={tanD} opacity=".35" />
       <path d="M90 38c8 4 12 14 12 22-8-2-14-8-18-16Z" fill={tanD} opacity=".35" />
-      {/* kafa */}
+      {/* head */}
       <path d="M60 26C34 26 20 44 22 66c2 22 18 34 38 34s36-12 38-34C100 44 86 26 60 26Z" fill={`url(#h${uid})`} stroke="#8d857a" strokeOpacity=".5" strokeWidth="1.8" />
       <g clipPath={`url(#c${uid})`}>
         <path d="M16 28L54 22C54 38 50 54 44 64C34 70 24 70 16 66Z" fill={`url(#t${uid})`} />
         <path d="M104 28L66 22C66 38 70 54 76 64C86 70 96 70 104 66Z" fill={`url(#t${uid})`} />
         <path d="M58 22h4c0 20 1 34 4 50h-12c3-16 4-30 4-50Z" fill="#fff" opacity=".0" />
       </g>
-      {/* beyaz alev dolgusu */}
+      {/* white blaze fill */}
       <path d="M57 26h6c0 16 2 32 6 52H51c4-20 6-36 6-52Z" fill="#fff" />
       <ellipse cx="60" cy="86" rx="19" ry="14" fill="#fff" opacity=".9" />
-      {/* gözler */}
+      {/* eyes */}
       {toonEye(uid, 40, 1, '#5a3216', 0.8)}
       {toonEye(uid, 80, -1, '#5a3216', 0.8)}
       <ellipse cx="33" cy="42" rx="3.4" ry="2" fill={tanD} opacity=".6" /><ellipse cx="87" cy="42" rx="3.4" ry="2" fill={tanD} opacity=".6" />
-      {/* burun */}
+      {/* nose */}
       <path d="M50 74c0-4 4-6 10-6s10 2 10 6c0 4-4 8-10 8s-10-4-10-8Z" fill={`url(#n${uid})`} />
       <ellipse cx="56" cy="71.5" rx="4" ry="1.6" fill="#fff" opacity=".55" />
-      {/* ağız, dil */}
+      {/* mouth, tongue */}
       <path d="M60 82v5" stroke="#2a1a14" strokeWidth="2" strokeLinecap="round" />
       <path d="M44 88c4 6 12 6 16-1 4 7 12 7 16 1" fill="none" stroke="#2a1a14" strokeWidth="2" strokeLinecap="round" />
       <path d="M62 90c8 0 14 6 12 14-2 6-10 6-12-1 0-4-1-8 0-13Z" fill="#ff8fa3" stroke="#c4607a" strokeWidth="1" />
@@ -443,7 +443,7 @@ export const Paw = ({ size = 40, color = 'currentColor', className = '', style }
   </svg>
 );
 
-/* Özellik ikonları */
+/* Feature icons */
 export const ShieldArt = ({ size = 84 }) => (
   <svg width={size} height={size} viewBox="0 0 96 96" aria-hidden="true">
     <defs><linearGradient id="gShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5fd38a" /><stop offset="1" stopColor="#2e9e6a" /></linearGradient></defs>
@@ -484,7 +484,7 @@ export const ScrollArt = ({ size = 84 }) => (
   </svg>
 );
 
-/* Mini kat planı (dekoratif) */
+/* Mini floor plan (decorative) */
 export const MiniPlan = ({ size = 260 }) => {
   const cells = [
     [4, 0, '#c79a62'], [2, 1, '#35504c'], [3, 1, '#5a4f42'], [4, 1, '#6b5a45'], [5, 1, '#d6d3cc'], [6, 1, '#d6d3cc'],
@@ -509,7 +509,7 @@ export const MiniPlan = ({ size = 260 }) => {
   );
 };
 
-/* Hero sahnesi: mandala, yörüngede patiler, kediler ve köpek */
+/* Hero scene: mandala, orbiting paws, cats and a dog */
 export const HeroArt = () => (
   <div className="hero-art" aria-hidden="true">
     <div className="hero-glow" />

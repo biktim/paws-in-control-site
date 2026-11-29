@@ -6,7 +6,7 @@ import { useI18n } from '../i18n/index.jsx';
 import { ScrollArt, YinYang } from '../components/Art.jsx';
 import './ConstitutionPage.css';
 
-// **kalın** işaretlerini <strong>'a çevirir
+// Converts **bold** markers into <strong>
 const Inline = ({ text }) =>
   text.split(/(\*\*[^*]+\*\*)/g).map((t, i) =>
     t.startsWith('**') ? <strong key={i}>{t.slice(2, -2)}</strong> : <React.Fragment key={i}>{t}</React.Fragment>
@@ -25,7 +25,7 @@ const ConstitutionPage = () => {
 
   useEffect(() => { document.title = `${t('const.title')} — Paws in Control`; }, [lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Açık bölüm: TOC'de vurgulanır
+  // Active section: highlighted in the TOC
   useEffect(() => {
     const els = doc.sections.map((s) => document.getElementById(s.id)).filter(Boolean);
     if (!('IntersectionObserver' in window) || !els.length) return undefined;
@@ -37,7 +37,7 @@ const ConstitutionPage = () => {
     return () => io.disconnect();
   }, [q, doc]);
 
-  // #madde-5 gibi bağlantılar
+  // Anchor links such as #madde-5
   useEffect(() => {
     const h = window.location.hash.slice(1);
     if (h) setTimeout(() => document.getElementById(h)?.scrollIntoView({ block: 'center' }), 50);
