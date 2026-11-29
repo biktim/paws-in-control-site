@@ -17,6 +17,7 @@ import mt from './locales/mt.js';
 import uk from './locales/uk.js';
 import hi from './locales/hi.js';
 import el from './locales/el.js';
+import PICKER from './picker.js';
 
 export const Flag = ({ cc, size = 18 }) => (
   <img className="flag" src={`/flags/${cc}.svg`} width={size} height={Math.round(size * 0.75)} alt="" aria-hidden="true" decoding="async" />
@@ -42,7 +43,8 @@ export const LANGS = [
   { code: 'id', native: 'Bahasa Indonesia', cc: 'id', html: 'id' },
   { code: 'mt', native: 'Malti', cc: 'mt', html: 'mt' },
 ];
-const DICTS = { en, tr, fr, es, de, zh, ru, pt, it, pl, uk, el, ja, ko, hi, vi, id, mt };
+const BASE = { en, tr, fr, es, de, zh, ru, pt, it, pl, uk, el, ja, ko, hi, vi, id, mt };
+const DICTS = Object.fromEntries(Object.entries(BASE).map(([k, d]) => [k, { ...d, picker: PICKER[k] || PICKER.en }]));
 const KEY = 'pic-lang';
 
 // Önce kayıtlı seçim, sonra tarayıcı dilleri (tercih sırasıyla), tespit edilemezse İngilizce

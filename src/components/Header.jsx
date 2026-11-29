@@ -3,11 +3,13 @@ import { NavLink, Link } from 'react-router-dom';
 import PawIcon from './PawIcon.jsx';
 import { useI18n, LANGS, Flag } from '../i18n/index.jsx';
 import { useTheme } from '../theme.jsx';
+import { useMode } from '../mode.jsx';
 import './Header.css';
 
 const Header = () => {
   const { lang, setLang, t } = useI18n();
   const { theme, toggle } = useTheme();
+  const { mode, setMode } = useMode();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const ref = useRef(null);
@@ -43,6 +45,10 @@ const Header = () => {
         <li><NavLink to="/docs">{t('nav.docs')}</NavLink></li>
       </ul>
       <div className="site-tools">
+        <div className="mode-switch" role="group" aria-label={t('picker.look')}>
+          <button type="button" aria-pressed={mode === 'px'} onClick={() => setMode('px')}>PIXEL</button>
+          <button type="button" aria-pressed={mode === '3d'} onClick={() => setMode('3d')}>3D</button>
+        </div>
         <div className="lang-menu" ref={ref}>
           <button
             type="button"
