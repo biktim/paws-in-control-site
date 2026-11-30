@@ -34,7 +34,7 @@ const HomePage = () => {
       </header>
 
       <section className="stats-row" aria-label="stats">
-        {[[29, t('home.statChars'), '🐾', '/ofis#rehber'], [office.ROOMS.length, t('home.statRooms'), '🏠', '/ofis'], [8, t('home.statLayers'), '🛡️', '/ofis#katmanlar'], [20, t('home.statArticles'), '📜', '/anayasa']].map(([n, l, i, to]) => (
+        {[[office.PEOPLE.length - 3, t('home.statChars'), '🐾', '/ofis#rehber'], [office.ROOMS.length, t('home.statRooms'), '🏠', '/ofis'], [8, t('home.statLayers'), '🛡️', '/ofis#katmanlar'], [20, t('home.statArticles'), '📜', '/anayasa']].map(([n, l, i, to]) => (
           <Link className="stat" to={to} key={l}><span className="stat-ico" aria-hidden="true">{i}</span><b>{n}</b><span>{l}</span></Link>
         ))}
       </section>
