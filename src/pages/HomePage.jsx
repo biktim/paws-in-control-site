@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { HeroArt, ShieldArt, PuzzleArt, SnakeArt, MiniPlan, ScrollArt, Cat, CatTux, CatCalico, CatTortie } from '../components/Art.jsx';
 import { useI18n } from '../i18n/index.jsx';
@@ -15,6 +15,7 @@ const PEOPLE = office.PEOPLE;
 const HomePage = () => {
   const navigate = useNavigate();
   const { t } = useI18n();
+  useEffect(() => { document.title = 'Paws in Control'; }, [t]);
   const { mode } = useMode();
   const layers = t('layerNames');
   const reel = [...PEOPLE, ...PEOPLE];

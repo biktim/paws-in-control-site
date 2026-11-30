@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/index.jsx';
 import { SCENARIOS } from '../data/scenariosText.js';
@@ -10,6 +10,7 @@ const LEVEL_KEY = { y: 'yellow', o: 'orange', r: 'red' };
 
 const ScenariosPage = () => {
   const { t, lang } = useI18n();
+  useEffect(() => { document.title = `${t('nav.scenarios')} — Paws in Control`; }, [t]);
   const [layer, setLayer] = useState(0);
   const names = t('layerNames');
   const list = useMemo(() => SCENARIOS.filter((s) => !layer || s.layers.includes(layer)), [layer]);

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldArt, PuzzleArt, SnakeArt, ScrollArt } from '../components/Art.jsx';
 import { useI18n } from '../i18n/index.jsx';
@@ -20,6 +20,7 @@ const Block = ({ b }) => {
 
 const DocsPage = () => {
   const { t, lang } = useI18n();
+  useEffect(() => { document.title = `${t('nav.docs')} — Paws in Control`; }, [t]);
   const secs = getDocs(lang);
   const layers = t('layerNames');
   return (

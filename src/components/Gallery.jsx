@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useI18n } from '../i18n/index.jsx';
+import { useMode } from '../mode.jsx';
 import './Gallery.css';
 
 const SHOTS = ['mandala', 'overview', 'security', 'alarm', 'catcorner'];
 
 const Gallery = () => {
   const { t } = useI18n();
+  const { mode } = useMode();
   const caps = t('gallery.items');
   const [hover, setHover] = useState(null);   // hovered with the mouse
   const [open, setOpen] = useState(null);     // opened by click / tap
@@ -41,7 +43,7 @@ const Gallery = () => {
               onClick={() => { setHover(null); setOpen(i); }}
               aria-label={caps[i]}
             >
-              <img src={`/img/${s}-thumb.webp`} width="640" height="360" loading="lazy" alt="" />
+              <img src={mode === 'px' ? `/img/px/${s}-thumb.png` : `/img/${s}-thumb.webp`} width="640" height="360" loading="lazy" alt="" />
               <span className="shot-cap">{caps[i]}</span>
             </button>
           </li>
@@ -50,7 +52,7 @@ const Gallery = () => {
 
       {hover != null && open == null && (
         <div className="shot-peek" aria-hidden="true">
-          <img src={`/img/${SHOTS[hover]}.webp`} width="1600" height="900" alt="" />
+          <img src={mode === 'px' ? `/img/px/${SHOTS[hover]}.png` : `/img/${SHOTS[hover]}.webp`} width="1600" height="900" alt="" />
           <span>{caps[hover]}</span>
         </div>
       )}
@@ -58,7 +60,7 @@ const Gallery = () => {
       {open != null && (
         <div className="shot-lightbox" role="dialog" aria-modal="true" aria-label={caps[open]} onClick={() => setOpen(null)}>
           <figure onClick={(e) => e.stopPropagation()}>
-            <img src={`/img/${SHOTS[open]}.webp`} width="1600" height="900" alt={caps[open]} />
+            <img src={mode === 'px' ? `/img/px/${SHOTS[open]}.png` : `/img/${SHOTS[open]}.webp`} width="1600" height="900" alt={caps[open]} />
             <figcaption>{caps[open]}</figcaption>
           </figure>
           <button type="button" className="lb-btn lb-prev" onClick={(e) => { e.stopPropagation(); step(-1); }} aria-label="‹">‹</button>
