@@ -220,6 +220,12 @@
    "one": "Compares options with numbers; recommends, never decides",
    "does": "Compares options on expected value and cost, designs A/B and uplift experiments, presents \"do this\" as a number-backed recommendation. Recommends, never decides; the output is a report or draft.",
    "zaaf": "Trusts numbers too much, undervalues gut feel and subtle effects"
+  },
+  "holmes": {
+   "title": "Inspector / Verifier",
+   "one": "Checks reports against their sources when called",
+   "does": "Checks important reports against sources and local files; marks unproven claims as \"unverified\". Read-only, no internet; runs only when John Wick or Leslie calls. Shares the Moneyball Room with Beane.",
+   "zaaf": "Arrogant; can't stop at \"good enough\"; gets bored without a case"
   }
  },
  "ROOMS_EN": {
@@ -410,7 +416,7 @@
   "moneyball": {
    "t": "Moneyball",
    "name": "Moneyball Room",
-   "desc": "Billy Beane's room: stat boards, a baseball glove, an A/B experiment table and cost–benefit charts. Recommendations come with numbers; the decision is the owner's."
+   "desc": "Billy Beane's room: stat boards, a baseball glove, an A/B experiment table and cost–benefit charts. Recommendations come with numbers; the decision is the owner's. Sherlock Holmes shares it: when called, he checks reports against their sources."
   }
  },
  "SKILL_EN": {
@@ -716,6 +722,23 @@
    "agent": "guvenlik",
    "pair": "Dwight Schrute",
    "zaaf": "Fazla pasif; müdahale etmez"
+  },
+  {
+   "id": "holmes",
+   "name": "Sherlock Holmes",
+   "short": "Sherlock",
+   "ini": "SH",
+   "src": "Sherlock Holmes",
+   "title": "Müfettiş / Doğrulayıcı",
+   "g": "tek",
+   "room": "moneyball",
+   "c": "#4b4a44",
+   "one": "Çağrılınca raporları kaynaklarla karşılaştırır",
+   "does": "Önemli raporları kaynaklar ve yerel dosyalarla karşılaştırır; kanıtsız iddiaları \"doğrulanmadı\" diye işaretler. Salt okunur, internetsiz; yalnızca John Wick veya Leslie çağırınca çalışır. Moneyball Odası'nı Beane ile paylaşır.",
+   "folder": "—",
+   "agent": "holmes",
+   "pair": "Dinesh",
+   "zaaf": "Kibirli; \"yeterince iyi\"de duramaz, vakasız kalınca sıkılır"
   },
   {
    "id": "kapi",
@@ -1526,9 +1549,10 @@
    "floor": "#3e6b3a",
    "dark": 1,
    "people": [
-    "beane"
+    "beane",
+    "holmes"
    ],
-   "desc": "Billy Beane'in odası: istatistik panoları, bir beyzbol eldiveni, A/B deney tablosu ve maliyet–getiri grafikleri. Öneri rakamla gelir, karar ofis sahibinindir."
+   "desc": "Billy Beane'in odası: istatistik panoları, bir beyzbol eldiveni, A/B deney tablosu ve maliyet–getiri grafikleri. Öneri rakamla gelir, karar ofis sahibinindir. Sherlock Holmes da burayı paylaşır: çağrılınca raporları kaynaklarıyla karşılaştırır."
   },
   {
    "id": "kripto",
