@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n/index.jsx';
 import { Dog, DogJack, CatTux, CatTortie, CatCalico } from '../components/Art.jsx';
 import { useMode } from '../mode.jsx';
-import { PixelPerson, PixelCatSprite, PixelTree } from '../components/PixelArt.jsx';
+import { SmoothPerson, PixelPerson, PixelCatSprite, PixelTree } from '../components/PixelArt.jsx';
 import office from '../data/office.json';
 import { TEXT } from '../data/officeText.js';
 import { getOffice } from '../content/index.js';
@@ -84,8 +84,8 @@ const Badge = ({ p, size = 28 }) => {
     );
   }
   return (
-    <span className="badge" style={{ background: p.c, width: size, height: size, fontSize: size * (p.ini.length > 1 ? 0.36 : 0.46) }} title={p.name}>
-      {p.ini}
+    <span className="badge d3b" style={size ? { width: size, height: size } : undefined} title={p.name}>
+      <SmoothPerson p={p} size={size || 40} />
     </span>
   );
 };
@@ -120,13 +120,14 @@ const PersonCard = ({ p, lang, t }) => (
 );
 
 const OfficePage = () => {
+  const loc = useLocation();
   const { mode } = useMode();
   const { lang: gl, t: tr } = useI18n();
   const pack = getOffice(gl);
   const base0 = gl === 'tr' ? 'tr' : 'en';
   const lang = pack || base0;
   const [sel, setSel] = useState(() => {
-    const h = window.location.hash.slice(1);
+    const h = loc.hash.slice(1);
     return RM[h] ? h : 'lobi';
   });
   const [group, setGroup] = useState('all');
@@ -153,7 +154,6 @@ const OfficePage = () => {
   const choose = (id, from) => {
     if (!RM[id]) return;
     setSel(id);
-    try { window.history.replaceState(null, '', '#' + id); } catch { /* ignore */ }
     if (from === 'table' && planRef.current) planRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 

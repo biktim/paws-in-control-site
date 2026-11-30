@@ -12,17 +12,22 @@
 .pick-h1 > .fit-in { line-height: 1.2; }
 .pick-sub { height: 60px; width: min(100%, 720px); margin: 8px 0 0; color: var(--color-text-light); }
 
-.pick-hero { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: 100%; height: 300px; margin: 22px 0 28px; border: 1px solid var(--border); overflow: hidden; }
-.pick-hero .half { position: relative; }
+.pick-hero { position: relative; display: flex; width: 100%; height: 300px; margin: 22px 0 28px; border: 1px solid var(--border); overflow: hidden; }
+.pick-hero .half { position: relative; flex: 1; min-width: 0; overflow: hidden; cursor: pointer; transition: flex .45s cubic-bezier(.2, .8, .2, 1); }
+html[data-mode='px'] .pick-hero .half { transition: flex .5s steps(8); }
 .pick-hero .half.px { background: repeating-linear-gradient(90deg, transparent 0 11px, rgba(95,211,138,.12) 11px 12px), repeating-linear-gradient(0deg, transparent 0 11px, rgba(95,211,138,.12) 11px 12px), var(--surface); }
 .pick-hero .half.d3 { background: radial-gradient(ellipse at 30% 20%, color-mix(in srgb, var(--color-primary) 38%, var(--surface)), var(--surface) 70%); }
-.pick-hero .tag { position: absolute; top: 14px; left: 14px; font-size: 12px; font-weight: 700; padding: 4px 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--color-secondary); }
+.pick-hero .tag { position: absolute; top: 14px; left: 14px; z-index: 2; font-size: 12px; font-weight: 700; padding: 4px 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--color-secondary); }
 .pick-hero .d3 .tag { left: auto; right: 14px; color: var(--color-primary-strong); }
-.pick-cat { position: absolute; left: 50%; top: 50%; width: 200px; height: 200px; margin: -100px 0 0 -100px; }
-.pick-cat .cp, .pick-cat .cs { position: absolute; inset: 0; }
-.pick-cat .cp { clip-path: inset(0 50% 0 0); }
-.pick-cat .cs { clip-path: inset(0 0 0 50%); }
-.pick-cat .cs svg { filter: drop-shadow(0 10px 14px rgba(0,0,0,.45)); }
+/* Each half holds the whole cat pinned to the divider, so the two halves together form one cat; the divider slides on hover. */
+.pick-hero .pk-cat { position: absolute; top: 50%; width: 200px; height: 200px; margin-top: -100px; transition: filter .3s; }
+.pick-hero .half.px .pk-cat { right: -100px; }
+.pick-hero .half.d3 .pk-cat { left: -100px; }
+.pick-hero .half.d3 .pk-cat svg { filter: drop-shadow(0 10px 14px rgba(0,0,0,.45)); }
+.pick-hero[data-focus='px'] .half.px, .pick-hero[data-focus='3d'] .half.d3 { flex: 1.7; }
+.pick-hero[data-focus='px'] .half.d3, .pick-hero[data-focus='3d'] .half.px { flex: .75; }
+.pick-hero[data-focus='px'] .half.d3 .pk-cat, .pick-hero[data-focus='3d'] .half.px .pk-cat { filter: brightness(.5) saturate(.5); }
+@media (prefers-reduced-motion: reduce) { .pick-hero .half, html[data-mode='px'] .pick-hero .half, .pick-hero .pk-cat { transition: none; } }
 
 .pick-cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; width: 100%; }
 .pick-card { min-width: 0; padding: 22px 24px 24px; background: var(--surface); border: 2px solid var(--border); display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; transition: transform .15s, box-shadow .15s; }
@@ -43,6 +48,6 @@
 @media (max-width: 760px) {
   .pick-cards { grid-template-columns: minmax(0, 1fr); }
   .pick-hero { height: 220px; }
-  .pick-cat { transform: scale(.75); }
+  .pick-hero .pk-cat { transform: scale(.75); }
   .pick-h1 { height: 90px; }
 }

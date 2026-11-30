@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import docEn from '../data/constitution.en.json';
 import { getConst, hasPack } from '../content/index.js';
 import { useI18n } from '../i18n/index.jsx';
@@ -15,6 +15,7 @@ const Inline = ({ text }) =>
 const flat = (b) => (b.type === 'table' ? [...b.head, ...b.rows.flat()].join(' ') : [b.title, b.body, b.text].filter(Boolean).join(' '));
 
 const ConstitutionPage = () => {
+  const loc = useLocation();
   const { lang, t } = useI18n();
   const doc = useMemo(() => getConst(lang), [lang]);
   const [query, setQuery] = useState('');
@@ -39,13 +40,13 @@ const ConstitutionPage = () => {
 
   // Anchor links such as #madde-5
   useEffect(() => {
-    const h = window.location.hash.slice(1);
+    const h = loc.hash.slice(1);
     if (h) setTimeout(() => document.getElementById(h)?.scrollIntoView({ block: 'center' }), 50);
   }, []);
 
   const copy = async (n) => {
-    const url = `${window.location.origin}${window.location.pathname}#madde-${n}`;
-    try { await navigator.clipboard.writeText(url); setCopied(n); setTimeout(() => setCopied(null), 1600); } catch { window.location.hash = `madde-${n}`; }
+    const url = `${window.location.origin}/anayasa#madde-${n}`;
+    try { await navigator.clipboard.writeText(url); setCopied(n); setTimeout(() => setCopied(null), 1600); } catch { /* clipboard unavailable */ }
   };
 
   const sections = doc.sections
