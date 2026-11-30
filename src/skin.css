@@ -1,0 +1,74 @@
+/* Skins, round two. PIXEL should look like a pixel game; 3D should look soft, glossy and deep.
+   Appearance only: layout stays the same in both modes (pixel font only on headings, buttons and labels). */
+
+/* ======================= PIXEL ======================= */
+html[data-mode='px'] { --px-font: 'Pixelify Sans', 'Segoe UI', Inter, Tahoma, sans-serif; }
+html[data-mode='px'] :is(h1, h2, h3, .site-logo, .site-nav a, .btn-primary, .btn-secondary, .chip, .stat b, .mode-switch button, .pick-cta, .scn-card h3, .back-link) {
+  font-family: var(--px-font); font-weight: 600; letter-spacing: .02em;
+}
+html[data-mode='px'] .page-container h1 { font-size: 2.2em; text-shadow: 3px 3px 0 var(--color-shadow); }
+html[data-mode='px'] :is(.btn-primary, .btn-secondary, .pick-cta, .tool-btn, .back-link, .chip) { border-width: 2px; border-style: solid; }
+
+/* scanlines + a hint of dithering over everything */
+html[data-mode='px'] .app-shell::after {
+  content: ''; position: fixed; inset: 0; z-index: 90; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .10) 0 1px, transparent 1px 4px);
+  mix-blend-mode: multiply;
+}
+html[data-theme='light'][data-mode='px'] .app-shell::after { background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .05) 0 1px, transparent 1px 4px); }
+
+/* blocky scrollbar, square focus ring, pixel cursors */
+html[data-mode='px'] ::-webkit-scrollbar { width: 14px; height: 14px; }
+html[data-mode='px'] ::-webkit-scrollbar-track { background: var(--color-background); border-left: 2px solid var(--border); }
+html[data-mode='px'] ::-webkit-scrollbar-thumb { background: var(--color-primary); border: 2px solid var(--color-background); box-shadow: inset -2px -2px 0 rgba(0, 0, 0, .3), inset 2px 2px 0 rgba(255, 255, 255, .3); }
+html[data-mode='px'] :focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 2px; }
+html[data-mode='px'] ::selection { background: var(--color-secondary); color: #000; }
+html[data-mode='px'] body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h4v2h2v2h2v2h2v2h2v2h-4v2h2v4h-4v-4h-2v-2h-2v2h-2z' fill='%23fff' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 0 0, auto; }
+html[data-mode='px'] :is(a, button, summary, [role='button'], .room, .shot) { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' shape-rendering='crispEdges'%3E%3Cpath d='M6 0h3v6h2V4h3v2h2v2h2v8h-2v2H8v-2H6v-2H4v-2H2v-2h2v2h2z' fill='%23ffd54a' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 6 0, pointer; }
+
+/* stepped motion */
+html[data-mode='px'] :is(.hero-art, .spin, .orbit-paw, .pet, .mode-switch) * , html[data-mode='px'] .spin { animation-timing-function: steps(14, end) !important; }
+html[data-mode='px'] * { scroll-behavior: auto; }
+
+/* artwork -> pixel art (filters live in PixelFilters.jsx) */
+html[data-mode='px'] :is(.hero-art, .feature-art, .explore-art, .cat-card-art, .mission-cats, .const-art, .artbox, .trio, .as-avatar, .as-fab, .footer-pets) svg { filter: url(#pixelate-4); image-rendering: pixelated; }
+html[data-mode='px'] :is(.pet, .footer-pets, .mission-cats, .as-fab, .as-avatar, .trio) svg { filter: url(#pixelate-3); }
+html[data-mode='px'] .hero-art > svg:first-child { filter: url(#pixelate-5); }
+html[data-mode='px'] .orbit-paw { filter: url(#pixelate-3); }
+/* gallery screenshots are baked pixel versions (public/img/px); keep them crisp */
+html[data-mode='px'] .shot img, html[data-mode='px'] .shot-big img, html[data-mode='px'] .lightbox img { image-rendering: pixelated; }
+
+/* ======================= 3D ======================= */
+html[data-mode='3d'] { --d3-ease: cubic-bezier(.22, .9, .3, 1); }
+html[data-mode='3d'] :is(.stat, .feature-card, .explore-card, .scn-card, .principle-card, .cat-card, .docs-sec, .const-hero, .const-toc) {
+  background-image: linear-gradient(165deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 45%);
+  transition: transform .28s var(--d3-ease), box-shadow .28s var(--d3-ease);
+}
+html[data-mode='3d'] :is(.stat, .feature-card, .explore-card, .scn-card, .principle-card, .cat-card):hover {
+  transform: perspective(900px) translateY(-5px) rotateX(2deg);
+  box-shadow: 0 22px 40px var(--color-shadow), 0 0 0 1px color-mix(in srgb, var(--color-primary) 40%, transparent), inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+html[data-mode='3d'] :is(.btn-primary, .tool-btn) { box-shadow: 0 6px 14px var(--color-shadow), inset 0 1px 0 rgba(255, 255, 255, .35); transition: transform .2s var(--d3-ease), box-shadow .2s var(--d3-ease); }
+html[data-mode='3d'] :is(.btn-primary, .tool-btn):hover { transform: translateY(-2px); box-shadow: 0 10px 20px var(--color-shadow), inset 0 1px 0 rgba(255, 255, 255, .4); }
+html[data-mode='3d'] .btn-primary { background-image: linear-gradient(#7be8a8, #3fc27a); }
+html[data-mode='3d'] .hero-section { box-shadow: 0 30px 60px var(--color-shadow), inset 0 1px 0 rgba(255, 255, 255, .1); }
+html[data-mode='3d'] .hero-art > svg:first-child { filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .45)); }
+html[data-mode='3d'] :is(.pet, .artbox svg, .feature-art svg, .explore-art svg, .cat-card-art svg) { filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .35)); }
+html[data-mode='3d'] .site-bar.small { box-shadow: 0 10px 30px var(--color-shadow); }
+html[data-mode='3d'] ::-webkit-scrollbar { width: 12px; }
+html[data-mode='3d'] ::-webkit-scrollbar-thumb { background: linear-gradient(#6be39a, #3fc27a); border-radius: 999px; border: 3px solid var(--color-background); }
+html[data-mode='3d'] ::-webkit-scrollbar-track { background: transparent; }
+html[data-mode='3d'] ::selection { background: color-mix(in srgb, var(--color-primary) 55%, transparent); }
+@media (prefers-reduced-motion: reduce) { html[data-mode='3d'] * { transition: none !important; } html[data-mode='3d'] *:hover { transform: none !important; } }
+
+/* Long words (de/ru/pl) must never push the page wider than the screen */
+:is(h1, h2, h3) { overflow-wrap: anywhere; }
+html[data-mode='px'] .page-container h1 { font-size: clamp(1.5em, 8.5vw, 2.2em); }
+@media (max-width: 760px) { .site-header { min-width: 0; max-width: 100vw; } .site-nav { min-width: 0; max-width: 100%; } }
+.homepage-container, .page-container, .docs-layout { overflow-x: clip; }
+.docs-layout > *, .homepage-container > * { min-width: 0; }
+@media (max-width: 380px) {
+  .mode-switch button { width: 46px; }
+  .site-tools { gap: 6px; }
+}
+html[data-mode='px'] .docs-sec svg { filter: url(#pixelate-3); }

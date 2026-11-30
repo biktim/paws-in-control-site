@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldArt, PuzzleArt, SnakeArt, ScrollArt } from '../components/Art.jsx';
 import { useI18n } from '../i18n/index.jsx';
@@ -20,6 +20,7 @@ const Block = ({ b }) => {
 
 const DocsPage = () => {
   const { t, lang } = useI18n();
+  useEffect(() => { document.title = `${t('nav.docs')} — Paws in Control`; }, [t]);
   const secs = getDocs(lang);
   const layers = t('layerNames');
   return (
@@ -51,7 +52,8 @@ const DocsPage = () => {
         <p className="docs-links">
           <Link to="/ofis#katmanlar">{t('nav.office')} →</Link>
           <Link to="/senaryolar">{t('nav.scenarios')} →</Link>
-          <a href="https://github.com/biktim/paws-in-control" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://github.com/biktim/paws-in-control" target="_blank" rel="noreferrer">GitHub · 3D ↗</a>
+          <a href="https://github.com/biktim/paws-in-control-pixel" target="_blank" rel="noreferrer">GitHub · Pixel ↗</a>
         </p>
       </div>
     </div>

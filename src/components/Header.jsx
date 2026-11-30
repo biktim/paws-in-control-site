@@ -18,7 +18,12 @@ const Header = () => {
   const cur = LANGS.find((l) => l.code === lang) || LANGS[0];
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    // Two thresholds (hysteresis): shrinking changes the header height and shifts the page by a few px,
+    // so a single threshold made it flip back and forth while scrolling slowly near it.
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled((was) => (was ? y > 8 : y > 72));
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -39,7 +44,6 @@ const Header = () => {
         <PawIcon size={26} /> Paws in Control
       </Link>
       <ul className="site-nav">
-        <li><NavLink to="/" end>{t('nav.home')}</NavLink></li>
         <li><NavLink to="/ofis">{t('nav.office')}</NavLink></li>
         <li><NavLink to="/senaryolar">{t('nav.scenarios')}</NavLink></li>
         <li><NavLink to="/anayasa">{t('nav.constitution')}</NavLink></li>

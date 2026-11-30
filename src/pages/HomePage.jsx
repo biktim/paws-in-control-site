@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { HeroArt, ShieldArt, PuzzleArt, SnakeArt, MiniPlan, ScrollArt, Cat, CatTux, CatCalico, CatTortie } from '../components/Art.jsx';
 import { useI18n } from '../i18n/index.jsx';
@@ -9,11 +9,13 @@ import { PixelCat, SmoothCat } from '../components/PixelArt.jsx';
 import './HomePage.css';
 
 const LAYER_ICONS = ['🚪', '✍️', '🛡️', '⛓️', '👁️', '🐈', '🪤', '🔏'];
+// 3 cats + 2 dogs count as characters too: PEOPLE has one entry for the cats, plus Max and Duke
 const PEOPLE = office.PEOPLE;
 
 const HomePage = () => {
   const navigate = useNavigate();
   const { t } = useI18n();
+  useEffect(() => { document.title = 'Paws in Control'; }, [t]);
   const { mode } = useMode();
   const layers = t('layerNames');
   const reel = [...PEOPLE, ...PEOPLE];
@@ -34,7 +36,7 @@ const HomePage = () => {
       </header>
 
       <section className="stats-row" aria-label="stats">
-        {[[29, t('home.statChars'), '🐾', '/ofis#rehber'], [office.ROOMS.length, t('home.statRooms'), '🏠', '/ofis'], [8, t('home.statLayers'), '🛡️', '/ofis#katmanlar'], [20, t('home.statArticles'), '📜', '/anayasa']].map(([n, l, i, to]) => (
+        {[[office.PEOPLE.length + 2, t('home.statChars'), '🐾', '/ofis#rehber'], [office.ROOMS.length, t('home.statRooms'), '🏠', '/ofis'], [8, t('home.statLayers'), '🛡️', '/ofis#katmanlar'], [20, t('home.statArticles'), '📜', '/anayasa']].map(([n, l, i, to]) => (
           <Link className="stat" to={to} key={l}><span className="stat-ico" aria-hidden="true">{i}</span><b>{n}</b><span>{l}</span></Link>
         ))}
       </section>
