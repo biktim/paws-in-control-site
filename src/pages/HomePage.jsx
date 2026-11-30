@@ -9,6 +9,7 @@ import { PixelCat, SmoothCat } from '../components/PixelArt.jsx';
 import './HomePage.css';
 
 const LAYER_ICONS = ['🚪', '✍️', '🛡️', '⛓️', '👁️', '🐈', '🪤', '🔏'];
+// 3 cats + 2 dogs count as characters too: PEOPLE has one entry for the cats, plus Max and Duke
 const PEOPLE = office.PEOPLE;
 
 const HomePage = () => {
@@ -34,7 +35,7 @@ const HomePage = () => {
       </header>
 
       <section className="stats-row" aria-label="stats">
-        {[[office.PEOPLE.length - 3, t('home.statChars'), '🐾', '/ofis#rehber'], [office.ROOMS.length, t('home.statRooms'), '🏠', '/ofis'], [8, t('home.statLayers'), '🛡️', '/ofis#katmanlar'], [20, t('home.statArticles'), '📜', '/anayasa']].map(([n, l, i, to]) => (
+        {[[office.PEOPLE.length + 2, t('home.statChars'), '🐾', '/ofis#rehber'], [office.ROOMS.length, t('home.statRooms'), '🏠', '/ofis'], [8, t('home.statLayers'), '🛡️', '/ofis#katmanlar'], [20, t('home.statArticles'), '📜', '/anayasa']].map(([n, l, i, to]) => (
           <Link className="stat" to={to} key={l}><span className="stat-ico" aria-hidden="true">{i}</span><b>{n}</b><span>{l}</span></Link>
         ))}
       </section>

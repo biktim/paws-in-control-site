@@ -3,7 +3,7 @@ export const TEXT = {
   tr: {
     title: 'Agent Ofis',
     lede: "Yukarıdan bakınca daire gibi bir mandala, içinde bir yin-yang: batı yarısı Batman'in, doğu yarısı Joker'in. Kuzey ucunda Makam Odası, batıda kriz odası, doğuda Portal, güneyde giriş. Hiyerarşi yok, herkes eşit; önce huzur, temelde saygı. Bir odaya ya da tablodaki bir karaktere tıkla.",
-    figs: [['33', 'karakter'], ['0', 'boş oda'], ['2', 'internete çıkan'], ['3 + 2', 'kedi ve köpek'], ['8', 'güvenlik katmanı']],
+    figs: [['38', 'karakter'], ['0', 'boş oda'], ['2', 'internete çıkan'], ['3 + 2', 'kedi ve köpek'], ['8', 'güvenlik katmanı']],
     hint: "Kuzey yukarıda; ana kapı güney ucundaki giriş holünde. Batman ile Joker'in kapıları bahçenin iki yanından birbirine bakar. Balkon güneybatıda; terapi odasının köşesindeki küçük kapı gizli odaya iner, kediler ve köpekler oraya inmez.",
     planLabel: 'Agent Ofis kat planı',
     rules: [
@@ -57,7 +57,7 @@ export const TEXT = {
   en: {
     title: 'Agent Office',
     lede: 'Seen from above, a near-circular mandala with a yin-yang inside: the west half belongs to Batman, the east half to Joker. The Office of the President is at the northern tip, the crisis room in the west, the Portal in the east and the entrance in the south. No hierarchy, everyone is equal; peace first, respect at the core. Click a room, or a character in the table.',
-    figs: [['33', 'characters'], ['0', 'empty rooms'], ['2', 'online'], ['3 + 2', 'cats & dogs'], ['8', 'security layers']],
+    figs: [['38', 'characters'], ['0', 'empty rooms'], ['2', 'online'], ['3 + 2', 'cats & dogs'], ['8', 'security layers']],
     hint: "North is up; the main gate is in the entrance hall at the southern tip. Batman's and Joker's doors face each other across the garden. The balcony is in the southwest; the small door in the corner of the therapy room leads down to the secret room, where the cats and dogs never go.",
     planLabel: 'Agent Office floor plan',
     rules: [
