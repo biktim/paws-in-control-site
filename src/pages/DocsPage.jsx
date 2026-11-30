@@ -52,7 +52,8 @@ const DocsPage = () => {
         <p className="docs-links">
           <Link to="/ofis#katmanlar">{t('nav.office')} →</Link>
           <Link to="/senaryolar">{t('nav.scenarios')} →</Link>
-          <a href="https://github.com/biktim/paws-in-control" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://github.com/biktim/paws-in-control" target="_blank" rel="noreferrer">GitHub · 3D ↗</a>
+          <a href="https://github.com/biktim/paws-in-control-pixel" target="_blank" rel="noreferrer">GitHub · Pixel ↗</a>
         </p>
       </div>
     </div>
