@@ -2,7 +2,7 @@
 export const DOCS = {
   tr: [
     { id: 'giris', title: 'Giriş', blocks: [
-      ['p', 'Paws in Control, Claude Code için hazırlanmış, tamamen yerel çalışan bir 3D ajan ofisidir. Ofiste 29 karakter ve 38 oda vardır; her karakter bir ajan rolüne karşılık gelir.'],
+      ['p', 'Paws in Control, Claude Code için hazırlanmış, tamamen yerel çalışan bir 3D ajan ofisidir. Ofiste 38 karakter ve 38 oda vardır; her karakter bir ajan rolüne karşılık gelir.'],
       ['p', 'Ofiste hiyerarşi yoktur. Ünvanlar yalnızca rol içindir ve herkes eşittir. Temel metin Huzur Anayasası\'dır: önce huzur, temelde saygı.'],
       ['ul', ['Her şey senin bilgisayarında çalışır; dışarıya hiçbir şey gitmez.', 'Her işe yalnızca ofis sahibi erişir.', 'Her aksiyon iki kez onaydan geçer.', 'Sekiz güvenlik katmanı her adımı korur.']],
     ] },
@@ -48,7 +48,7 @@ export const DOCS = {
   ],
   en: [
     { id: 'giris', title: 'Introduction', blocks: [
-      ['p', 'Paws in Control is a 3D agent office for Claude Code that runs entirely on your own computer. It has 29 characters and 38 rooms, and each character maps to an agent role.'],
+      ['p', 'Paws in Control is a 3D agent office for Claude Code that runs entirely on your own computer. It has 38 characters and 38 rooms, and each character maps to an agent role.'],
       ['p', 'There is no hierarchy in the office. Titles describe roles only and everyone is equal. The founding text is the Peace Constitution: peace first, respect at the core.'],
       ['ul', ['Everything runs on your computer; nothing leaves it.', 'Only the office owner can access any of the work.', 'Every action passes double approval.', 'Eight security layers protect every step.']],
     ] },

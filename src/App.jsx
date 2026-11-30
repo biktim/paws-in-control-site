@@ -15,6 +15,7 @@ import ScenariosPage from './pages/ScenariosPage.jsx';
 import BackLink from './components/BackLink.jsx';
 import PickerPage from './pages/PickerPage.jsx';
 import MaskedHistory from './components/MaskedHistory.jsx';
+import PixelFilters from './components/PixelFilters.jsx';
 
 // /pixel and /3d: set the mode, then redirect to the office page
 // "/" shows the picker to first-time visitors (no saved mode), in place, so the address stays "/"; everyone else sees the home page.
@@ -34,6 +35,7 @@ const App = () => {
   return (
     <div className="app-shell">
       <MaskedHistory />
+      <PixelFilters />
       <ScrollToTop />
       <Header />
       {pathname !== '/' && pathname !== '/choose-your-office' && <BackLink />}

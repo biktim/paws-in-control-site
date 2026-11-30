@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { YinYang } from '../components/Art.jsx';
 import { useI18n } from '../i18n/index.jsx';
@@ -8,11 +8,12 @@ const ICONS = ['🤝', '🌿', '🔒', '🎯'];
 
 const PhilosophyPage = () => {
   const { t } = useI18n();
+  useEffect(() => { document.title = `${t('nav.philosophy')} — Paws in Control`; }, [t]);
   const ps = t('phil.p');
   return (
     <div className="page-container">
       <div className="page-hero">
-        <YinYang size={110} dark="#2b3a33" light="#eaf2ee" className="spin" />
+        <span className="artbox"><YinYang size={110} dark="#2b3a33" light="#eaf2ee" className="spin" /></span>
         <div>
           <h1>{t('phil.title')}</h1>
           <p>{t('phil.intro')}</p>
